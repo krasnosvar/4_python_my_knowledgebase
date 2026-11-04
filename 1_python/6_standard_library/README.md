@@ -15,8 +15,6 @@ JSON/CSV, пройтись по файлам в папке, писать лог�
 будете знать, какой готовый инструмент взять для типовой задачи, и
 избегать его классических ловушек.
 
-**Уже знакомы с темой?** → [CHEATSHEET.md](./CHEATSHEET.md) — таблицы «задача → функция» по `collections`, `functools`/`itertools`, `datetime`, `re`, `json`/`csv`, `pathlib`, `logging`.
-
 ## Что нужно знать заранее
 
 - [1_python_fundamentals](../1_python_fundamentals/) — коллекции

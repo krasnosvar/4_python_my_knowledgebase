@@ -10,8 +10,6 @@
 [2_data_and_messaging](../../2_data_and_messaging/) и
 [3_web_frameworks](../../3_web_frameworks/).
 
-**Уже знакомы с темой?** → [CHEATSHEET.md](./CHEATSHEET.md) — команды docker/compose, инструкции Dockerfile, частые ошибки.
-
 ## Что нужно знать заранее
 
 - Терминал и `cd` (урок

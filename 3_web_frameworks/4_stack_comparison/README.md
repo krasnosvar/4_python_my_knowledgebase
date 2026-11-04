@@ -8,8 +8,6 @@
 выбор. После темы ты сможешь сравнить FastAPI и Django по существу, а не
 «по вкусу», и решить, нужен ли проекту Celery.
 
-**Уже знакомы с темой?** → [CHEATSHEET.md](./CHEATSHEET.md) — таблица FastAPI vs Django vs Celery и «проект → стек».
-
 ## Что нужно знать заранее
 
 Темы [1_fastapi](../1_fastapi/), [2_django](../2_django/) и

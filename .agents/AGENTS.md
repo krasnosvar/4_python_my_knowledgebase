@@ -46,36 +46,11 @@ written in Russian, matching the rest of the repo.
   to be done after reading *all* theory files in the section, so they can be
   ordered by difficulty instead.
 
-## Cheat-sheets (`CHEATSHEET.md`)
+## No cheat-sheets
 
-The repo doubles as a quick reference for an experienced engineer, so every
-topic with a `01_theory/` has a `CHEATSHEET.md` next to its `README.md`.
-Exceptions — one combined sheet with a `##` section per subtopic:
-`1_python/1_python_fundamentals/CHEATSHEET.md` and
-`5_engineering_communication/CHEATSHEET.md` (subtopic READMEs link to
-`../CHEATSHEET.md#<anchor>`).
-
-- **Format** (see `0_tooling_and_workflow/01_git_essentials/CHEATSHEET.md`):
-  `# <Тема> — шпаргалка`, then a line linking the theory; content grouped
-  by `##` sub-headings as tables «задача → синтаксис/команда», decision
-  tables «когда что», complexity tables, short code blocks, one-line
-  pitfalls marked ⚠️. No prose paragraphs; 1–3 screens.
-- **Derived from theory, kept in sync**: every row must match what that
-  topic's `01_theory/` teaches and link to the specific theory file. When
-  you change theory (renamed API, new rule, renamed/renumbered file),
-  update the cheat-sheet in the same edit. Version-dependent behaviour
-  carries the version (`3.11+`, `3.12+`).
-- Cheat-sheets are reference material, so the Clarity Principle does not
-  apply to them (they may use constructs from later sections).
-- Each topic `README.md` has one line near the top, right before
-  «Что нужно знать заранее»: «**Уже знакомы с темой?** →» followed by a
-  relative link to `./CHEATSHEET.md` (or `../CHEATSHEET.md#<anchor>` for
-  subtopics of a combined sheet) and a short description.
-- Root `README.md` section «Шпаргалки» indexes all cheat-sheets grouped by
-  section — add/remove/rename entries there together with the file.
-- Runnable snippets in cheat-sheets must actually be run (python3 with a
-  timeout); snippets needing servers (Redis, Kafka, Docker) are marked as
-  such in the sheet.
+Do not create `CHEATSHEET.md` cheat-sheets in this repo — the owner removed
+them. Reference material (e.g. «задача → команда» tables) stays in the
+topic's theory (`01_theory/`).
 
 ## Section framing — every README answers "зачем"
 
@@ -227,10 +202,9 @@ Real bugs found and fixed under this rule:
   learner types, working in `~/git-practice/exNN` outside the repo),
   «Задание» (no commands given) and «Проверь себя» (plain git commands plus
   expected output). `04_exercises_answers/NN_*.md` use the same filenames.
-  `CHEATSHEET.md` holds the «задача → команда» tables. Don't reintroduce
-  `.sh` there. Output shown in these files must come from actually running
-  the commands (hashes may differ). Use only `printf`/`echo`/heredocs, no
-  `sed -i`, so the commands also work on macOS.
+  Don't reintroduce `.sh` there. Output shown in these files must come
+  from actually running the commands (hashes may differ). Use only
+  `printf`/`echo`/heredocs, no `sed -i`, so the commands also work on macOS.
   The Docker block keeps `check.sh` on purpose, because it actually builds
   the image and calls `curl`.
 
@@ -342,11 +316,6 @@ directory with `os.path.normpath(os.path.join(dirname, link))`, and assert
    every `.md`.
 8. **Every section/topic has a README with "Зачем этот раздел"** (see
    Section framing).
-9. **Cheat-sheets** — every topic with `01_theory/` has a `CHEATSHEET.md`
-   (or a section in a combined one), linked from its README and from the
-   root «Шпаргалки» index; anchors in `CHEATSHEET.md#...` links resolve;
-   snippets you added/changed were run; rows still match the theory you
-   just edited (see Cheat-sheets above).
 5. **Clarity Principle** — for any new or reordered theory file, confirm
    every construct used in its examples/exercises was already taught by an
    earlier-numbered file in the same `01_theory/`, or by an earlier

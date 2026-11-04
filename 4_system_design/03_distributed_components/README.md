@@ -32,10 +32,6 @@ PostgreSQL без `PgBouncer` (и как подружить `asyncpg` с `transa
 + `tenacity` с экспоненциальным Jitter, разделить `/healthz` и `/readyz` в
 FastAPI и реализовать безупречный Graceful Shutdown при `SIGTERM`.
 
-**Уже знакомы с темой?** → [CHEATSHEET.md](./CHEATSHEET.md) — формула пулов
-соединений, `asyncpg` + `PgBouncer`, `Outbox`, `tenacity`, `/healthz` vs
-`/readyz` и Graceful Shutdown в Uvicorn/Celery.
-
 ## Что нужно знать заранее
 
 - Темы [01_architecture_styles](../01_architecture_styles/) и

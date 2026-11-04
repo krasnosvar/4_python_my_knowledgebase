@@ -16,8 +16,6 @@ mocks (`unittest.mock`, `monkeypatch`), маркеры, покрытие тес�
 много входных данных одним тестом и понимать, что на самом деле значит
 процент покрытия.
 
-**Уже знакомы с темой?** → [CHEATSHEET.md](./CHEATSHEET.md) — команды pytest, fixtures, parametrize, моки, маркеры, coverage, соответствие unittest ↔ pytest.
-
 ## Что нужно знать заранее
 
 - [1_python_fundamentals](../1_python_fundamentals/) — функции, исключения,

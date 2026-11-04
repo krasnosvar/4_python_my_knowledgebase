@@ -10,8 +10,6 @@ HTTP-запрос должен отвечать за доли секунды, а
 повторы при ошибках и периодические задачи — и, что не менее важно,
 понять, когда Celery не нужен и хватит простого фонового `asyncio`.
 
-**Уже знакомы с темой?** → [CHEATSHEET.md](./CHEATSHEET.md) — команды, `delay`/`apply_async`, retry, beat, Celery vs `BackgroundTasks`.
-
 ## Что нужно знать заранее
 
 - Docker и Docker Compose из

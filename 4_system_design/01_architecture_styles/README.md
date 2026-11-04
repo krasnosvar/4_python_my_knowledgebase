@@ -34,10 +34,6 @@
 Active Record Django перестаёт справляться, и выбирать между FastAPI +
 `orjson`, `grpc.aio` и `Strawberry` GraphQL.
 
-**Уже знакомы с темой?** → [CHEATSHEET.md](./CHEATSHEET.md) — таблицы выбора
-архитектуры, WSGI vs ASGI, Clean Architecture / UoW и сравнение REST / gRPC /
-GraphQL в Python.
-
 ## Что нужно знать заранее
 
 - Python и ООП на уровне [1_python](../../1_python/) (особенно датаклассы,

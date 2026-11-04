@@ -61,8 +61,6 @@
    - **Docker** — доводите `bash check.sh` до статуса `PASS` по всем
      пунктам.
 5. Сверяйте свои решения с эталонными ответами в `04_exercises_answers/`.
-   Для Git есть ещё краткая шпаргалка
-   [CHEATSHEET.md](./01_git_essentials/CHEATSHEET.md).
 
 ## Когда двигаться дальше
 

@@ -19,8 +19,6 @@ MRO, миксинов, dataclasses, инкапсуляции через `@proper
 исключения (`raise ValueError(...)`) — они разобраны в
 [1_python_fundamentals/07_exceptions](../1_python_fundamentals/07_exceptions/README.md).
 
-**Уже знакомы с темой?** → [CHEATSHEET.md](./CHEATSHEET.md) — магические методы, `super()`/MRO, dataclass, `@property`, ABC vs Protocol, SOLID, ловушки.
-
 ## Что нужно знать заранее
 
 - [1_python_fundamentals](../1_python_fundamentals/README.md), включая

@@ -21,8 +21,6 @@
 `4_iterators_generators` — в файле `06` есть пометка, что вернуться к ним
 стоит после.
 
-**Уже знакомы с темой?** → [CHEATSHEET.md](./CHEATSHEET.md) — lambda, `*args`/`**kwargs`, замыкания, шаблоны декораторов и контекст-менеджеров.
-
 ## Что нужно знать заранее
 
 - [1_python_fundamentals](../1_python_fundamentals/README.md) целиком,

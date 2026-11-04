@@ -20,8 +20,6 @@ event loop, гонки данных, потерянные фоновые зад�
 Раздел начинается с объяснения простыми словами, что такое процесс, поток
 и конкурентность, — заранее знать это не нужно.
 
-**Уже знакомы с темой?** → [CHEATSHEET.md](./CHEATSHEET.md) — что выбрать (threading / multiprocessing / asyncio), API asyncio, примитивы, executors, ловушки.
-
 ## Что нужно знать заранее
 
 - [2_functions_and_decorators](../2_functions_and_decorators/README.md) —

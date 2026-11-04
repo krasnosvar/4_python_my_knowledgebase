@@ -13,8 +13,6 @@ comprehensions, `with` на `@contextmanager` и сами корутины `asyn
 писать ленивые пайплайны обработки данных, понимать, что происходит внутри
 `for`, и будете готовы к разделу про конкурентность.
 
-**Уже знакомы с темой?** → [CHEATSHEET.md](./CHEATSHEET.md) — протокол итератора, `yield`/`send`/`yield from`, список vs генератор, `itertools`, ловушки.
-
 ## Что нужно знать заранее
 
 - [1_python_fundamentals](../1_python_fundamentals/README.md) — коллекции и

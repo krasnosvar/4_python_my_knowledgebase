@@ -33,10 +33,6 @@ pre-fork воркерами и как защитить Redis от Cache Stampede
 а также как настроить Read/Write Splitting и роутинг по шардам в SQLAlchemy и
 Django.
 
-**Уже знакомы с темой?** → [CHEATSHEET.md](./CHEATSHEET.md) — формулы воркеров
-WSGI/ASGI, диагностика блокировок Event Loop, ловушки L1-кэша в Gunicorn и
-маршрутизация шардов в SQLAlchemy/Django.
-
 ## Что нужно знать заранее
 
 - Тема [01_architecture_styles](../01_architecture_styles/).

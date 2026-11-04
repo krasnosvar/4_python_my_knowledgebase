@@ -65,58 +65,6 @@ backend-сервисы с базой данных, кэшем и очередя�
 иначе: вместо кода — `01_theory/` и `02_practice/` с чек-листами и сценариями
 для практики.
 
-## Шпаргалки
-
-Уже знакомы с темой и нужен быстрый справочник? У каждой темы есть
-`CHEATSHEET.md` — таблицы «задача → синтаксис/команда», «когда что
-использовать», типичные ошибки. Подробности — по ссылкам на теорию внутри.
-
-**0. Инструменты**
-- [Git](./0_tooling_and_workflow/01_git_essentials/CHEATSHEET.md)
-- [Docker и Compose](./0_tooling_and_workflow/02_docker_basics/CHEATSHEET.md)
-
-**1. Python**
-- [Основы языка (темы 1.0–1.8)](./1_python/1_python_fundamentals/CHEATSHEET.md)
-- [Функции и декораторы](./1_python/2_functions_and_decorators/CHEATSHEET.md)
-- [ООП](./1_python/3_oop/CHEATSHEET.md)
-- [Итераторы и генераторы](./1_python/4_iterators_generators/CHEATSHEET.md)
-- [Конкурентность](./1_python/5_concurrency/CHEATSHEET.md)
-- [Стандартная библиотека](./1_python/6_standard_library/CHEATSHEET.md)
-- [Тестирование](./1_python/7_testing/CHEATSHEET.md)
-- [Алгоритмы и структуры данных](./1_python/8_algorithms_dsa/CHEATSHEET.md)
-- [CPython изнутри](./1_python/9_under_the_hood/CHEATSHEET.md)
-
-**2. Данные и сообщения**
-- [SQL и реляционные
-  БД](./2_data_and_messaging/1_sql_relational_databases/CHEATSHEET.md)
-- [Redis](./2_data_and_messaging/2_redis/CHEATSHEET.md)
-- [Брокеры сообщений (Kafka,
-  RabbitMQ)](./2_data_and_messaging/3_message_brokers/CHEATSHEET.md)
-
-**3. Веб-фреймворки**
-- [FastAPI](./3_web_frameworks/1_fastapi/CHEATSHEET.md)
-- [Django](./3_web_frameworks/2_django/CHEATSHEET.md)
-- [Celery](./3_web_frameworks/3_celery/CHEATSHEET.md)
-- [Сравнение стеков: FastAPI vs Django, место
-  Celery](./3_web_frameworks/4_stack_comparison/CHEATSHEET.md)
-
-**4. System design**
-- [Архитектурные стили](./4_system_design/01_architecture_styles/CHEATSHEET.md)
-- [Производительность и
-  масштабирование](./4_system_design/02_performance_and_scaling/CHEATSHEET.md)
-- [Компоненты распределённых
-  систем](./4_system_design/03_distributed_components/CHEATSHEET.md)
-- [Разбор кейсов](./4_system_design/04_case_studies/CHEATSHEET.md)
-
-**5. Инженерная коммуникация**
-- [Все темы 01–06](./5_engineering_communication/CHEATSHEET.md)
-
-**Дополнительно**
-- [Окружения и упаковка (venv, pip,
-  Poetry)](./other/01_environments_and_packaging/CHEATSHEET.md)
-- [Типизация и статический
-  анализ](./other/02_typing_and_static_analysis/CHEATSHEET.md)
-
 ## Как проходить
 
 1. Установить Python и освоиться в терминале:
@@ -166,6 +114,8 @@ Docker Compose — команда для запуска указана в README
 
 - [Python.org Docs](https://docs.python.org/3/) — официальная документация
   Python.
+- [Python Getting Started](https://www.python.org/about/gettingstarted/) —
+  официальная стартовая страница для новичков.
 - [Real Python](https://realpython.com) — практические статьи и туториалы.
 - [PEP 8](https://peps.python.org/pep-0008/) — руководство по стилю кода.
 - [Fluent

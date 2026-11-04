@@ -11,8 +11,6 @@ HTTP API с валидацией входных данных, подключен
 схемы, и понимать, где в нём можно незаметно «положить» весь сервис
 одним неудачным `async def`.
 
-**Уже знакомы с темой?** → [CHEATSHEET.md](./CHEATSHEET.md) — роуты и параметры, `async def` vs `def`, Pydantic v2, `Depends`, Alembic.
-
 ## Что нужно знать заранее
 
 - `async`/`await` из [1_python/5_concurrency](../../1_python/5_concurrency/).
