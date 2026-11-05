@@ -93,7 +93,7 @@ has one home — later sections give a one-line gloss plus a link:
   `pip install -r requirements.txt`, even though it lives in `other/`)
 
 Internals for curious readers (hash buckets, load factor, over-allocation)
-go into a `<details>` "Для любопытных" block so the main text stays
+go under a regular Markdown "Для любопытных" heading so the main text stays
 readable for someone coming straight from the previous section.
 
 For language-agnostic System Design theory, `4_system_design` explicitly
@@ -320,3 +320,17 @@ directory with `os.path.normpath(os.path.join(dirname, link))`, and assert
    every construct used in its examples/exercises was already taught by an
    earlier-numbered file in the same `01_theory/`, or by an earlier
    subtopic/section in the repo's own reading order.
+
+## Работа с этим репозиторием
+
+- Работай в отдельной ветке задачи в существующем каталоге.
+- Сохраняй чужие изменения; не делай автоматический stash или reset.
+- Не создавай дополнительные worktree или копии без просьбы.
+- Проверяй фактическую структуру и содержимое до правки инструкций;
+  различай выполненные проверки и непроверенные предположения.
+
+## Каталоги tests
+
+Не создавай каталоги с именем `tests` в репозиториях этой серии.
+Не удаляй проверки: размещай их рядом с проверяемыми файлами или
+в существующих упражнениях и обновляй команды и CI при переносе.
