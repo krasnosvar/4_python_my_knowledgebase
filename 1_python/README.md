@@ -16,7 +16,7 @@
 
 ## Что нужно знать заранее
 
-Для старта — ничего: установка Python разобрана в
+Для старта - ничего: установка Python разобрана в
 [теме 1.0](./1_python_fundamentals/00_setup/). Git из
 [0_tooling_and_workflow](../0_tooling_and_workflow/) пригодится, чтобы
 хранить свои решения, но не обязателен для первых тем.
@@ -25,48 +25,48 @@
 
 Большинство тем устроены по единому шаблону:
 
-- `01_theory/` — краткая теория без лишней воды, с акцентом на то, почему
+- `01_theory/` - краткая теория без лишней воды, с акцентом на то, почему
   что-то работает именно так, а не только на синтаксис;
-- `02_examples/` — runnable-примеры, которые можно запускать напрямую;
-- `03_exercises/` — упражнения с `TODO` от простого к сложному;
-- `04_exercises_answers/` — решения для самопроверки;
-- `README.md` — навигация по теме.
+- `02_examples/` - runnable-примеры, которые можно запускать напрямую;
+- `03_exercises/` - упражнения с `TODO` от простого к сложному;
+- `04_exercises_answers/` - решения для самопроверки;
+- `README.md` - навигация по теме.
 
 ## Темы
 
-1. [1_python_fundamentals](./1_python_fundamentals/) — установка Python и
+1. [1_python_fundamentals](./1_python_fundamentals/) - установка Python и
    первый запуск, переменные и базовые типы (`int`/`float`/`str`/`bool`/
    `None`), операторы и выражения, `print`/`input`, ветвления и циклы
    (`if`/`for`/`while`, `for...else`, `match`/`case`), составные типы
    (`list`, `tuple`, `set`, `dict`, изменяемость и общие ссылки,
    comprehensions), объявление функций через `def`, исключения
    (`try`/`except`/`raise`), модули и `import`.
-2. [2_functions_and_decorators](./2_functions_and_decorators/) — функции
+2. [2_functions_and_decorators](./2_functions_and_decorators/) - функции
    как объекты первого класса, `lambda`, `*args`/`**kwargs`, замыкания,
    декораторы (включая параметризованные), контекст-менеджеры.
-3. [3_oop](./3_oop/) — классы и объекты, магические методы (`__eq__`,
+3. [3_oop](./3_oop/) - классы и объекты, магические методы (`__eq__`,
    `__hash__`, `__repr__` и др.), наследование и MRO, миксины,
    dataclasses, `@property`, `Protocol` (структурная типизация), SOLID.
-4. [4_iterators_generators](./4_iterators_generators/) — протокол
+4. [4_iterators_generators](./4_iterators_generators/) - протокол
    итератора, генераторы и `yield`, `yield from`, ленивые вычисления,
    `itertools`.
-5. [5_concurrency](./5_concurrency/) — GIL и его следствия, выбор между
+5. [5_concurrency](./5_concurrency/) - GIL и его следствия, выбор между
    `threading`/`multiprocessing`/`asyncio`, event loop и корутины,
    примитивы синхронизации, `gather`/`as_completed`/`TaskGroup`,
    `concurrent.futures`, паттерны конкурентного I/O. Самый большой раздел
    базы.
-6. [6_standard_library](./6_standard_library/) — `collections`
+6. [6_standard_library](./6_standard_library/) - `collections`
    (`Counter`/`defaultdict`/`deque`/`namedtuple`), `functools`/`itertools`
    сверх базового (`lru_cache`, `partial`, `reduce`), `datetime`/`zoneinfo`,
    `re`, `json`/`csv`, `pathlib`/`os`, `logging`.
-7. [7_testing](./7_testing/) — pytest как стандарт де-факто: fixtures,
+7. [7_testing](./7_testing/) - pytest как стандарт де-факто: fixtures,
    parametrize, mocks (`unittest.mock`, `monkeypatch`), маркеры, `coverage`,
    сравнение с `unittest`.
-8. [8_algorithms_dsa](./8_algorithms_dsa/) — О-нотация, массивы/строки,
+8. [8_algorithms_dsa](./8_algorithms_dsa/) - О-нотация, массивы/строки,
    связные списки, стек/очередь, рекурсия, деревья/хеш-таблицы,
-   сортировка/поиск и динамическое программирование — развитие
+   сортировка/поиск и динамическое программирование - развитие
    алгоритмического мышления.
-9. [9_under_the_hood](./9_under_the_hood/) — модель памяти CPython и
+9. [9_under_the_hood](./9_under_the_hood/) - модель памяти CPython и
    подсчёт ссылок, кэширование объектов и внутреннее устройство `list`/
    `dict`/`set`, generational garbage collector, байткод и `dis`,
    профилирование (`cProfile`/`timeit`/`tracemalloc`), альтернативные
@@ -74,26 +74,26 @@
 
 ## Как проходить
 
-1. Начать с `1_python_fundamentals` — установка
+1. Начать с `1_python_fundamentals` - установка
    ([тема 1.0](./1_python_fundamentals/00_setup/)), переменные, типы,
    ветвления, циклы, коллекции (`list`/`tuple`/`set`/`dict`), функции,
    исключения и модули.
 2. Перейти к `2_functions_and_decorators` и `3_oop`: функции как объекты,
    декораторы, объектная модель Python.
-3. `4_iterators_generators` — ленивые вычисления, важны перед разделом
+3. `4_iterators_generators` - ленивые вычисления, важны перед разделом
    про конкурентность (корутины исторически выросли из генераторов).
-4. `5_concurrency` — самый объёмный раздел: GIL, asyncio, потоки и
+4. `5_concurrency` - самый объёмный раздел: GIL, asyncio, потоки и
    процессы.
 5. Параллельно разбирать `6_standard_library` и `7_testing`, запуская
    примеры и упражнения локально.
-6. `8_algorithms_dsa` — отдельный блок для развития алгоритмического
+6. `8_algorithms_dsa` - отдельный блок для развития алгоритмического
    мышления, можно проходить в любой момент после первых трёх тем.
-7. `9_under_the_hood` — для понимания того, что происходит под капотом
+7. `9_under_the_hood` - для понимания того, что происходит под капотом
    написанного ранее кода: память, внутреннее устройство коллекций, GC,
    байткод, профилирование.
 
 Примеры и упражнения запускаются как обычные скрипты:
-`python3 путь/к/файлу.py` (на Windows — `py` или `python`; какую команду
+`python3 путь/к/файлу.py` (на Windows - `py` или `python`; какую команду
 выбрать, объяснено в
 [теме 1.0](./1_python_fundamentals/00_setup/01_theory/01_install_and_run.md)).
 
@@ -101,8 +101,8 @@
 
 Для перехода к [2_data_and_messaging](../2_data_and_messaging/) и
 [3_web_frameworks](../3_web_frameworks/) достаточно уверенно пройти темы
-1–7: вы пишете функции и классы, понимаете `async`/`await`, читаете
-traceback и умеете запускать тесты через pytest. Темы 8–9 можно
+1-7: вы пишете функции и классы, понимаете `async`/`await`, читаете
+traceback и умеете запускать тесты через pytest. Темы 8-9 можно
 продолжать параллельно.
 
 ## Критерии качества темы

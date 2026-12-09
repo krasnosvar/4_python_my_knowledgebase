@@ -47,7 +47,10 @@ def main() -> None:
     )
     checks_passed += 1
 
-    print(f"Обработано элементов до получения первых трёх результатов: {processed}")
+    print(
+        "Обработано элементов до получения первых трёх результатов: "
+        f"{processed}"
+    )
     print(f"\n{checks_passed}/{total_checks} проверок пройдено")
 
 

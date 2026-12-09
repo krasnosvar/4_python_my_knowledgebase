@@ -8,7 +8,7 @@ broker и result backend, отдельный контейнер с worker-ом.
 
 ```
 app/
-  celery_app.py   # инстанс Celery, конфигурация, маршрутизация задач по очередям
+  celery_app.py   # инстанс Celery, конфигурация и маршрутизация задач
   tasks.py        # сами задачи
 docker-compose.yml
 Dockerfile
@@ -52,7 +52,7 @@ send_report task id: <uuid>
 send_report result: report-for-user-42-sent
 ```
 
-`send_report` искусственно "спит" 5 секунд — это видно и в выводе клиента
+`send_report` искусственно "спит" 5 секунд - это видно и в выводе клиента
 (результат приходит не мгновенно), и в логах worker-а:
 
 ```bash
@@ -63,7 +63,7 @@ docker compose logs -f worker
 
 `flaky_external_call` настроена на автоматический retry при
 `ConnectionError` (см. `app/tasks.py` и `01_theory/02_tasks_queues_retry.md`).
-Чтобы увидеть retry в деле, обратитесь к `03_exercises/01_retry_task/` —
+Чтобы увидеть retry в деле, обратитесь к `03_exercises/01_retry_task/` -
 там задача, которая реально иногда бросает исключение, и полная демонстрация
 retry-цикла в логах worker-а.
 

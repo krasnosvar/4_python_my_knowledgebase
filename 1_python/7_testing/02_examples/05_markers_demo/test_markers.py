@@ -24,7 +24,8 @@ def test_unix_specific_behavior():
 
 @pytest.mark.xfail(reason="известная проблема с округлением")
 def test_known_rounding_bug():
-    assert round(2.675, 2) == 2.68  # на практике float даёт 2.67 — ожидаемое падение
+    # На практике float даёт 2.67 (ожидаемое падение):
+    assert round(2.675, 2) == 2.68
 
 
 @pytest.mark.slow

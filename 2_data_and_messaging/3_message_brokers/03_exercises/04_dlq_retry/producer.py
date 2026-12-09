@@ -13,7 +13,9 @@ import logging
 
 import pika
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+)
 logger = logging.getLogger("ex4-producer")
 
 RABBITMQ_URL = "amqp://guest:guest@localhost:5672/"

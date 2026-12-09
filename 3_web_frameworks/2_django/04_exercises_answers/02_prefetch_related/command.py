@@ -20,4 +20,5 @@ class Command(BaseCommand):
 
         # Ожидаемый результат: 2 запроса независимо от количества книг
         # (1 на книги + 1 на все теги; до фикса было 11 запросов).
-        self.stdout.write(self.style.WARNING(f"\nЗапросов выполнено: {len(ctx.captured_queries)}"))
+        msg = f"\nЗапросов выполнено: {len(ctx.captured_queries)}"
+        self.stdout.write(self.style.WARNING(msg))

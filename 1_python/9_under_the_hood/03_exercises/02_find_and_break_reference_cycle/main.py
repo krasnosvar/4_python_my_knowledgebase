@@ -4,7 +4,7 @@
 затем переписать структуру через weakref так, чтобы цикл вообще не
 образовывался и объект уничтожался немедленно через обычный del.
 
-Запусти: python main.py
+Запусти: python3 main.py
 """
 from __future__ import annotations
 
@@ -18,9 +18,9 @@ destroyed: list[str] = []
 class StrongNode:
     def __init__(self, name: str) -> None:
         self.name = name
-        self.other: "StrongNode | None" = None
+        self.other: StrongNode | None = None
 
-    def __del__(self):
+    def __del__(self) -> None:
         destroyed.append(self.name)
 
 
@@ -40,16 +40,16 @@ def create_cycle_and_collect() -> int:
 class WeakNode:
     def __init__(self, name: str) -> None:
         self.name = name
-        self.other: "weakref.ReferenceType[WeakNode] | None" = None
+        self.other: weakref.ReferenceType[WeakNode] | None = None
 
-    def __del__(self):
+    def __del__(self) -> None:
         destroyed.append(self.name)
 
 
 def create_without_cycle() -> None:
     """
     TODO: создать c = WeakNode("c"), d = WeakNode("d"), связать их через
-    weakref.ref (c.other = weakref.ref(d), d.other = weakref.ref(c)) —
+    weakref.ref (c.other = weakref.ref(d), d.other = weakref.ref(c)) -
     без образования настоящего цикла ссылок. Затем del c, del d.
     Оба объекта должны быть уничтожены НЕМЕДЛЕННО (без gc.collect()).
     """
@@ -60,14 +60,20 @@ def main() -> None:
     checks_passed = 0
     total_checks = 3
     collected = create_cycle_and_collect()
-    assert collected >= 2, f"gc.collect() должен был собрать хотя бы 2 объекта, собрал {collected}"
+    assert collected >= 2, (
+        f"gc.collect() должен собрать >= 2 объекта, собрал {collected}"
+    )
     checks_passed += 1
-    assert set(destroyed) == {"a", "b"}, f"ожидали {{'a', 'b'}}, получили {set(destroyed)}"
+    assert set(destroyed) == {"a", "b"}, (
+        f"ожидали {{'a', 'b'}}, получили {set(destroyed)}"
+    )
     checks_passed += 1
 
     destroyed.clear()
     create_without_cycle()
-    assert set(destroyed) == {"c", "d"}, f"ожидали {{'c', 'd'}}, получили {set(destroyed)}"
+    assert set(destroyed) == {"c", "d"}, (
+        f"ожидали {{'c', 'd'}}, получили {set(destroyed)}"
+    )
     checks_passed += 1
 
     print(f"{checks_passed}/{total_checks} проверок пройдено")

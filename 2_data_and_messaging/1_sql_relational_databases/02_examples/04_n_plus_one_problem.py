@@ -59,7 +59,9 @@ class QueryCounter:
     def __init__(self) -> None:
         self.count = 0
 
-    def __call__(self, conn, cursor, statement, parameters, context, executemany) -> None:
+    def __call__(
+        self, conn, cursor, statement, parameters, context, executemany
+    ) -> None:
         self.count += 1
 
 
@@ -94,8 +96,11 @@ def demo_selectinload(engine: Engine) -> None:
         authors = session.scalars(stmt).all()
         total_books = sum(len(author.books) for author in authors)
 
-        print(f"[selectinload]  авторов={len(authors)}, книг={total_books}, "
-              f"запросов к БД={counter.count} (ожидаем 2: авторы + книги одним IN)")
+        print(
+            f"[selectinload]  авторов={len(authors)}, книг={total_books}, "
+            f"запросов к БД={counter.count} "
+            "(ожидаем 2: авторы + книги одним IN)"
+        )
 
 
 def demo_joinedload(engine: Engine) -> None:

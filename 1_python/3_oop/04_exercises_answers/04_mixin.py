@@ -4,10 +4,14 @@ from functools import total_ordering
 
 
 class ComparableMixin:
-    """Классы-потребители обязаны реализовать _sort_key() -> сравнимое значение."""
+    """Классы-потребители обязаны реализовать _sort_key() ->
+    сравнимое значение.
+    """
 
     def _sort_key(self):
-        raise NotImplementedError("классы-потребители должны переопределить _sort_key()")
+        raise NotImplementedError(
+            "классы-потребители должны переопределить _sort_key()"
+        )
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, ComparableMixin):
@@ -48,10 +52,19 @@ def main() -> None:
 
     checks = [
         (bob < alice, "Employee: сравнение по зарплате (<)"),
-        (alice > bob, "Employee: сравнение по зарплате (>) через total_ordering"),
+        (
+            alice > bob,
+            "Employee: сравнение по зарплате (>) через total_ordering",
+        ),
         (alice >= alice, "Employee: >= через total_ordering"),
-        (cheap < expensive, "Product: сравнение по цене (<) — тот же миксин, другой класс"),
-        (sorted([alice, bob], key=lambda e: e._sort_key())[0].name == "Bob", "сортировка сотрудников"),
+        (
+            cheap < expensive,
+            "Product: сравнение по цене (<) - тот же миксин, другой класс",
+        ),
+        (
+            sorted([alice, bob], key=lambda e: e._sort_key())[0].name == "Bob",
+            "сортировка сотрудников",
+        ),
     ]
 
     checks_passed = 0

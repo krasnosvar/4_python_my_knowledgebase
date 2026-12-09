@@ -40,9 +40,11 @@ def main() -> None:
 
     result = group_by_department(EMPLOYEES)
 
-    assert set(result.keys()) == {"Engineering", "Sales", "Marketing"}, result.keys()
+    expected_depts = {"Engineering", "Sales", "Marketing"}
+    assert set(result.keys()) == expected_depts, result.keys()
     checks_passed += 1
-    assert sorted(result["Engineering"]) == ["Алиса", "Виктор", "Елена"], result["Engineering"]
+    expected_eng = ["Алиса", "Виктор", "Елена"]
+    assert sorted(result["Engineering"]) == expected_eng, result["Engineering"]
     checks_passed += 1
     assert sorted(result["Sales"]) == ["Борис", "Дмитрий"], result["Sales"]
     checks_passed += 1

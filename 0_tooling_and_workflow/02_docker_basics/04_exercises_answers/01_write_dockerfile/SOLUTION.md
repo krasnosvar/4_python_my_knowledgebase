@@ -13,7 +13,7 @@ CMD ["python", "main.py"]
 ```
 
 Важно, что `CMD` записан в **exec-форме** (JSON-массивом), а не как строка
-`CMD python main.py` — в exec-форме `python` становится процессом с PID 1 и
+`CMD python main.py`: в exec-форме `python` становится процессом с PID 1 и
 корректно получает `SIGTERM` при `docker stop` (см.
 `../../01_theory/02_dockerfile_basics.md`, раздел про shell/exec form).
 

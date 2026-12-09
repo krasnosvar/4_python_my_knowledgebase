@@ -18,4 +18,5 @@ class Command(BaseCommand):
                 tag_names = ", ".join(tag.name for tag in book.tags.all())
                 self.stdout.write(f"{book.title} -- [{tag_names}]")
 
-        self.stdout.write(self.style.WARNING(f"\nЗапросов выполнено: {len(ctx.captured_queries)}"))
+        msg = f"\nЗапросов выполнено: {len(ctx.captured_queries)}"
+        self.stdout.write(self.style.WARNING(msg))

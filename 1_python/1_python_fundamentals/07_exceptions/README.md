@@ -23,23 +23,23 @@
 
 ## Структура раздела
 
-- **[01_theory/](./01_theory/)** — теория:
-  - [01_exceptions.md](./01_theory/01_exceptions.md) — traceback, частые
+- **[01_theory/](./01_theory/)** - теория:
+  - [01_exceptions.md](./01_theory/01_exceptions.md) - traceback, частые
     встроенные исключения, `try`/`except`, почему голый `except` вреден,
     `as e`, `else`/`finally`, цикл проверки ввода, `raise` и повторный
     `raise`.
-- **[02_examples/](./02_examples/)** — практические примеры:
-  - [01_safe_calculator.py](./02_examples/01_safe_calculator.py) — деление
+- **[02_examples/](./02_examples/)** - практические примеры:
+  - [01_safe_calculator.py](./02_examples/01_safe_calculator.py) - деление
     строк из «ввода» с обработкой `ValueError`/`ZeroDivisionError` и своя
     проверка через `raise`.
-  - [02_cli_utilities.py](./02_examples/02_cli_utilities.py) — разбор
+  - [02_cli_utilities.py](./02_examples/02_cli_utilities.py) - разбор
     CLI-флагов и параметров с приведением типов через `try`/`except` и
     валидацией через `set`.
-- **[03_exercises/](./03_exercises/)** — задачи с самопроверкой (`PASS` по
+- **[03_exercises/](./03_exercises/)** - задачи с самопроверкой (`PASS` по
   каждой проверке):
-  - `01_safe_int` — перехват `ValueError` и значение по умолчанию.
-  - `02_check_age` — собственная проверка через `raise ValueError`.
-- **[04_exercises_answers/](./04_exercises_answers/)** — эталонные решения.
+  - `01_safe_int` - перехват `ValueError` и значение по умолчанию.
+  - `02_check_age` - собственная проверка через `raise ValueError`.
+- **[04_exercises_answers/](./04_exercises_answers/)** - эталонные решения.
 
 ## Как проходить
 
@@ -59,5 +59,5 @@
 ## Когда двигаться дальше
 
 Если вы можете по traceback найти строку с ошибкой, перехватить конкретный
-тип исключения и объяснить, почему голый `except:` опасен — переходите к
+тип исключения и объяснить, почему голый `except:` опасен - переходите к
 теме [1.8. Модули и import](../08_modules_and_imports/README.md).

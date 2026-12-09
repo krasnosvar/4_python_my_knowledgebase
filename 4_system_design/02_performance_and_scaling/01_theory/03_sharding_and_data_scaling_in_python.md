@@ -13,23 +13,25 @@
 перемещения ключей при добавлении новых шардов (Consistent Hashing).
 
 > **Базовая теория и инфраструктурный фундамент (DevOps / SRE):**
-> Полный разбор концепции, базовые определения, схемы, алгоритмы и
+> Полный разбор концепций, базовые определения, схемы, алгоритмы и
 > платформенные компромиссы вынесены в канонический раздел:
-> - [Репликация, шардирование, CAP/PACELC и распределённые данные](../../../../5_devops_sre_knowledgebase/14_system_design/03_distributed_components_and_data/01_theory/01_data_replication_sharding_and_cap.md)
+> [14_system_design в DevOps-базе
+> ](../../../../5_devops_sre_knowledgebase/14_system_design/README.md).
 >
 > **Фокус этого урока:** здесь мы не дублируем общую теорию, а разбираем
 > исключительно особенности реализации и эксплуатации в экосистеме
 > **Python** (рантайм CPython и GIL, память, WSGI/ASGI, стандартная
 > библиотека и популярные фреймворки). Базовая механика репликации PostgreSQL
-> также рассмотрена в [репликации
-> БД](../../../2_data_and_messaging/1_sql_relational_databases/01_theory/08_replication.md).
+> также рассмотрена в разделе
+> [1_sql_relational_databases
+> ](../../../2_data_and_messaging/1_sql_relational_databases/README.md).
 
 ---
 
 ## 1. Read/Write Splitting (Лидер и Реплики) в SQLAlchemy и Django
 
 Чтобы направлять пишущие транзакции (`INSERT/UPDATE/DELETE` и `SELECT ... FOR
-UPDATE`) в `primary` (лидер), а обычные чтения (`SELECT`) — в пул
+UPDATE`) в `primary` (лидер), а обычные чтения (`SELECT`) - в пул
 `read-replica`, в Python-приложениях используют маршрутизацию на уровне сессии
 ORM.
 
@@ -71,7 +73,7 @@ class RoutingSession(Session):
 1. При любой успешной мутации (`POST`, `PUT`, `PATCH`, `DELETE`) бэкенд
    выставляет в Redis ключ `recent_write:{user_id}` с TTL `3 секунды` (или
    ставит короткоживущую cookie `wrote_recently=1`).
-2. При входящем `GET`-запросе middleware проверяет этот маркер: если он есть —
+2. При входящем `GET`-запросе middleware проверяет этот маркер: если он есть -
    вызывает `use_primary_ctx.set(True)`, принудительно направляя чтение этого
    пользователя в `primary` на ближайшие 3 секунды.
 
@@ -172,3 +174,26 @@ def get_session_for_tenant(tenant_id: str) -> AsyncSession:
 > Во-вторых, `SELECT ... FOR UPDATE` на read-only реплике PostgreSQL вообще
 > завершится ошибкой. Роутер обязан направлять в `primary` все чтения внутри
 > открытой пишущей транзакции (`transaction.atomic()`).
+---
+
+## Проверить понимание
+
+1. Почему в схеме Read/Write Splitting запросы на чтение внутри открытой
+   транзакции изменения данных (`transaction.atomic`) обязаны идти в Primary?
+2. В чем преимущество консистентного хеширования (Consistent Hashing) перед
+   простым вычислением остатка от деления (`hash(key) % N`) при шардировании?
+
+<details>
+<summary>Разбор</summary>
+
+1. Репликация в PostgreSQL асинхронна. Если читать из реплики сразу после
+   записи, данные могут еще не доехать (нарушение Read-Your-Writes), а запрос
+   `SELECT FOR UPDATE` на read-only реплике завершится фатальной ошибкой.
+2. При добавлении или удалении одного шарда схема с `% N` требует
+   перемещения почти 100% всех ключей. Консистентное хеширование переносит
+   только `1/N` долю ключей, минимизируя миграцию данных.
+
+</details>
+
+Дальше: примеры в [02_examples/](../02_examples/) и упражнения в
+[03_exercises/](../03_exercises/).

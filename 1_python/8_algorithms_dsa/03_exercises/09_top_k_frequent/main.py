@@ -11,7 +11,7 @@ from __future__ import annotations
 def top_k_frequent(nums: list[int], k: int) -> list[int]:
     """
     TODO:
-      1. Построить collections.Counter(nums) — частоты элементов.
+      1. Построить collections.Counter(nums) - частоты элементов.
       2. Вернуть k элементов с наибольшей частотой через
          heapq.nlargest(k, counts, key=counts.get).
     """

@@ -23,8 +23,8 @@ def parse_log_line(line: str) -> dict[str, str]:
     распарсить строку и вернуть m.groupdict().
 
     Формат: "<timestamp> <LEVEL> <component>: <message>"
-    где timestamp — "YYYY-MM-DD HH:MM:SS", LEVEL — одно из
-    DEBUG/INFO/WARNING/ERROR/CRITICAL, component — слово без пробелов.
+    где timestamp: "YYYY-MM-DD HH:MM:SS", LEVEL: одно из
+    DEBUG/INFO/WARNING/ERROR/CRITICAL, component: слово без пробелов.
     """
     raise NotImplementedError
 

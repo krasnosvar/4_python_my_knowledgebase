@@ -27,9 +27,15 @@ from pika.spec import Basic, BasicProperties
 # Путь до 02_examples/retry_with_backoff.py:
 # .../03_exercises/04_dlq_retry/consumer.py -> .../02_examples/
 sys.path.append(str(Path(__file__).resolve().parents[2] / "02_examples"))
-from retry_with_backoff import RetryExhaustedError, retry_with_backoff  # noqa: E402
+# noqa: E402
+from retry_with_backoff import (
+    RetryExhaustedError,
+    retry_with_backoff,
+)
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+)
 logger = logging.getLogger("ex4-consumer")
 
 RABBITMQ_URL = "amqp://guest:guest@localhost:5672/"

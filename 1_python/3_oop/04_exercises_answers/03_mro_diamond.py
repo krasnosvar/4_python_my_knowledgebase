@@ -1,4 +1,6 @@
-"""Решение: ромбовидное наследование Child(Left, Right), кооперативный super()."""
+"""Решение: ромбовидное наследование Child(Left, Right),
+кооперативный super().
+"""
 
 
 class Base:
@@ -25,8 +27,14 @@ def main() -> None:
     actual_mro = [cls.__name__ for cls in Child.__mro__]
 
     checks = [
-        (actual_mro == expected_mro, f"MRO должен быть {expected_mro}, получено {actual_mro}"),
-        (Child().greet() == "Left -> Right -> Base", "Child().greet() проходит через Left и Right один раз"),
+        (
+            actual_mro == expected_mro,
+            f"MRO должен быть {expected_mro}, получено {actual_mro}",
+        ),
+        (
+            Child().greet() == "Left -> Right -> Base",
+            "Child().greet() проходит через Left и Right один раз",
+        ),
     ]
 
     checks_passed = 0

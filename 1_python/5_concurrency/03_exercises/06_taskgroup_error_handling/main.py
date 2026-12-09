@@ -29,8 +29,8 @@ async def run_group_and_report() -> tuple[int, dict]:
     TODO:
       1. Создать словарь was_cancelled = {}.
       2. Внутри try/except* ValueError открыть asyncio.TaskGroup и
-         запустить long_running("a", was_cancelled), long_running("b", was_cancelled)
-         и failing("c").
+         запустить long_running("a", was_cancelled),
+         long_running("b", was_cancelled) и failing("c").
       3. В except* ValueError as eg посчитать число исключений в eg.exceptions.
       4. Вернуть (число_исключений, was_cancelled).
     """
@@ -50,7 +50,8 @@ async def main() -> None:
     assert was_cancelled.get("b") is True
     checks_passed += 1
 
-    print(f"Ошибок поймано: {error_count}, отменённые задачи: {list(was_cancelled)}")
+    cancelled_list = list(was_cancelled)
+    print(f"Ошибок поймано: {error_count}, отменённые задачи: {cancelled_list}")
     print(f"\n{checks_passed}/{total_checks} проверок пройдено")
 
 

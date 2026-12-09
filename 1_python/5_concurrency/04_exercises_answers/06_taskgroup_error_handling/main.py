@@ -45,7 +45,8 @@ async def main() -> None:
     assert was_cancelled.get("b") is True
     checks_passed += 1
 
-    print(f"Ошибок поймано: {error_count}, отменённые задачи: {list(was_cancelled)}")
+    cancelled_list = list(was_cancelled)
+    print(f"Ошибок поймано: {error_count}, отменённые задачи: {cancelled_list}")
     print(f"\n{checks_passed}/{total_checks} проверок пройдено")
 
 

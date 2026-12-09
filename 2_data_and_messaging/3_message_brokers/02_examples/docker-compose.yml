@@ -21,8 +21,8 @@ services:
       KAFKA_PROCESS_ROLES: broker,controller
       CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
 
-      # Слушатели: PLAINTEXT — внутри docker-сети, PLAINTEXT_HOST — для хоста,
-      # CONTROLLER — служебный, для координации KRaft-кворума.
+      # Слушатели: PLAINTEXT - внутри docker-сети, PLAINTEXT_HOST - для хоста,
+      # CONTROLLER - служебный, для координации KRaft-кворума.
       KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,CONTROLLER://0.0.0.0:29093,PLAINTEXT_HOST://0.0.0.0:9092
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT

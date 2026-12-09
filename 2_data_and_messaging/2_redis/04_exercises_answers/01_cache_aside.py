@@ -31,10 +31,12 @@ def cache_key_for(product_id: int) -> str:
     return f"product:{product_id}"
 
 
-def cached_get_product(r: redis.Redis, product_id: int) -> dict[str, Any] | None:
+def cached_get_product(
+    r: redis.Redis, product_id: int
+) -> dict[str, Any] | None:
     key = cache_key_for(product_id)
 
-    # Сначала проверяем кеш — это единственное, что нужно сделать в
+    # Сначала проверяем кеш - это единственное, что нужно сделать в
     # "горячем" пути (cache HIT). Никакого похода в БД, если значение есть.
     cached = r.get(key)
     if cached is not None:
@@ -76,7 +78,7 @@ def main() -> None:
     print(f"Результат: {product}, время: {elapsed_warm:.4f}с")
 
     assert elapsed_warm < elapsed_cold / 2, (
-        "Тёплый вызов должен быть значительно быстрее холодного — "
+        "Тёплый вызов должен быть значительно быстрее холодного - "
         "проверьте, что cached_get_product действительно читает из кеша "
         "при cache HIT, не вызывая slow_fetch_product."
     )

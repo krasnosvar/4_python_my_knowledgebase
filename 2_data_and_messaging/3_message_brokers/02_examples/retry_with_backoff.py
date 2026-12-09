@@ -51,7 +51,7 @@ def retry_with_backoff(
 ) -> Callable[[Callable[..., T]], Callable[..., T]]:
     """Декоратор: повторяет вызов функции с экспоненциальной задержкой.
 
-    Задержка перед попыткой N (начиная с N=2): min(base_delay * 2**(N-2), max_delay),
+    Задержка перед попыткой N (с N=2): min(base_delay * 2**(N-2), max_delay),
     плюс случайный джиттер +-jitter*задержка - чтобы много упавших одновременно
     consumer'ов не били по внешней зависимости синхронной волной ровно
     в одно и то же время.
@@ -78,7 +78,7 @@ def retry_with_backoff(
                     delay = max(delay, 0.0)
 
                     logger.warning(
-                        "попытка %d/%d для %s провалилась (%s), retry через %.2fs",
+                        "попытка %d/%d для %s (%s), retry через %.2fs",
                         attempt,
                         max_attempts,
                         func.__name__,

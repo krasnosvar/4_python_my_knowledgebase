@@ -11,7 +11,7 @@ def reverse_in_place(chars: list[str]) -> None:
     """
     TODO: используя два указателя (left=0, right=len(chars)-1),
     менять местами chars[left] и chars[right], сдвигая указатели друг
-    к другу, пока left < right. Функция ничего не возвращает — она
+    к другу, пока left < right. Функция ничего не возвращает: она
     изменяет chars на месте.
     """
     raise NotImplementedError
@@ -22,7 +22,9 @@ def main() -> None:
     total_checks = 3
     chars = list("hello")
     reverse_in_place(chars)
-    assert chars == list("olleh"), f"ожидали ['o','l','l','e','h'], получили {chars}"
+    assert chars == list("olleh"), (
+        f"ожидали ['o','l','l','e','h'], получили {chars}"
+    )
     checks_passed += 1
 
     chars2 = list("a")

@@ -15,7 +15,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         if self.path == "/health":
             try:
-                with socket.create_connection((CACHE_HOST, CACHE_PORT), timeout=2):
+                addr = (CACHE_HOST, CACHE_PORT)
+                with socket.create_connection(addr, timeout=2):
                     code, body = 200, b"cache reachable\n"
             except OSError:
                 code, body = 503, b"cache NOT reachable\n"

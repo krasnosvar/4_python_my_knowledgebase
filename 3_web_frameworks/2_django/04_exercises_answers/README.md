@@ -1,11 +1,11 @@
 # Ответы: найди и исправь N+1
 
 Готовые решения для [../03_exercises](../03_exercises/). Каждый `command.py`
-здесь — уже исправленная версия, без `TODO`.
+здесь - уже исправленная версия, без `TODO`.
 
-- [01_select_related](./01_select_related/) — исправлено через
+- [01_select_related](./01_select_related/) - исправлено через
   `select_related("author")`.
-- [02_prefetch_related](./02_prefetch_related/) — исправлено
+- [02_prefetch_related](./02_prefetch_related/) - исправлено
   через `prefetch_related("tags")`.
 
 Проверить решение можно, скопировав `command.py` в

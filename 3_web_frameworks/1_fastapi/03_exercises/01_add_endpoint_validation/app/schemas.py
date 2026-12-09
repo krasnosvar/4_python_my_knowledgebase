@@ -21,14 +21,15 @@ class ItemCreate(BaseModel):
 class ItemUpdate(BaseModel):
     """Схема для частичного обновления (PATCH /items/{id}).
 
-    Требования (см. задание в 03_exercises/01_add_endpoint_validation/README.md):
-      - все поля опциональны — обновляются только те, что клиент реально прислал;
-      - если передан price — он должен быть > 0;
-      - если передан name — после strip() он не должен быть пустой строкой.
+    Требования (см. задание в
+    03_exercises/01_add_endpoint_validation/README.md):
+      - все поля опциональны: обновляются только те, что прислал клиент;
+      - если передан price - он должен быть > 0;
+      - если передан name - после strip() он не должен быть пустой строкой.
     """
 
     # TODO: объяви поля name, description, price как опциональные (str | None,
-    # float | None), с теми же ограничениями (min_length/gt), что и в ItemCreate.
+    # float | None), с теми же ограничениями (min_length/gt), что в ItemCreate.
     name: str | None = None
     description: str | None = None
     price: float | None = None
@@ -39,7 +40,7 @@ class ItemUpdate(BaseModel):
 
 
 class ItemMeta(BaseModel):
-    """Вложенная схема (nested model) — попадает в ответ как под-объект."""
+    """Вложенная схема (nested model) - попадает в ответ как под-объект."""
 
     created_at: datetime
     currency: str = "RUB"

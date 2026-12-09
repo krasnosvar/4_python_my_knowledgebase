@@ -35,10 +35,19 @@ def main() -> None:
     cat = Cat("Мурка", indoor=True)
 
     checks = [
-        (dog.name == "Бобик" and dog.breed == "дворняга", "Dog: имя и порода сохранены через super()"),
+        (
+            dog.name == "Бобик" and dog.breed == "дворняга",
+            "Dog: имя и порода сохранены через super()",
+        ),
         (dog.speak() == "Гав!", "Dog.speak()"),
-        (dog.describe() == "Бобик говорит: Гав!", "Dog.describe() использует переопределённый speak()"),
-        (cat.name == "Мурка" and cat.indoor is True, "Cat: имя и indoor сохранены через super()"),
+        (
+            dog.describe() == "Бобик говорит: Гав!",
+            "Dog.describe() использует переопределённый speak()",
+        ),
+        (
+            cat.name == "Мурка" and cat.indoor is True,
+            "Cat: имя и indoor сохранены через super()",
+        ),
         (cat.speak() == "Мяу!", "Cat.speak()"),
     ]
 

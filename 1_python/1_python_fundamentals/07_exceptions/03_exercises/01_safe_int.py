@@ -21,7 +21,9 @@ def _self_check() -> None:
     print("PASS: safe_int('42') == 42")
 
     result = safe_int("abc")
-    assert result == 0, f"Ожидалось 0 (значение по умолчанию), получено {result}"
+    assert result == 0, (
+        f"Ожидалось 0 (значение по умолчанию), получено {result}"
+    )
     checks_passed += 1
     print("PASS: safe_int('abc') == 0")
 

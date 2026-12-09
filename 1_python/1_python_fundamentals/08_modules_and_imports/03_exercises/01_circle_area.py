@@ -8,7 +8,9 @@ TODO: реализуйте circle_area так, чтобы она возвращ�
 
 
 def circle_area(radius: float) -> float:
-    raise NotImplementedError("Импортируйте math и верните math.pi * radius ** 2")
+    raise NotImplementedError(
+        "Импортируйте math и верните math.pi * radius ** 2"
+    )
 
 
 def _self_check() -> None:

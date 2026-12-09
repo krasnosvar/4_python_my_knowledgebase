@@ -26,7 +26,9 @@ class RateLimiter:
         raise NotImplementedError
 
 
-async def call_api(limiter: RateLimiter, n: int, timestamps: list[float]) -> None:
+async def call_api(
+    limiter: RateLimiter, n: int, timestamps: list[float]
+) -> None:
     await limiter.acquire()
     timestamps.append(time.monotonic())
 
@@ -42,7 +44,7 @@ async def main() -> None:
     await asyncio.gather(*(call_api(limiter, i, timestamps) for i in range(12)))
     elapsed = time.monotonic() - start
 
-    # 12 вызовов при лимите 4/сек должны занять не меньше ~2.75s (11 интервалов по 0.25s)
+    # 12 вызовов при 4/сек займут >= 2.75s (11 интервалов по 0.25s):
     assert elapsed >= 2.5, f"rate limiter не сработал, elapsed={elapsed:.2f}"
     checks_passed += 1
     assert len(timestamps) == 12

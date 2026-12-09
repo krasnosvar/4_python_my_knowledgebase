@@ -13,12 +13,13 @@ import redis
 
 # TODO: выберите TTL для кеша курса валют и обоснуйте выбор комментарием
 # прямо здесь. Подсказка: внешний API отдаёт новый курс не чаще, чем раз в
-# 5 минут — подумайте, что произойдёт при TTL заметно меньше и заметно
+# 5 минут - подумайте, что произойдёт при TTL заметно меньше и заметно
 # больше этого интервала.
 EXCHANGE_RATE_TTL_SECONDS = None  # TODO: заменить на число секунд
 
 
-_EXTERNAL_API_CALL_COUNT = 0  # для демонстрации — считаем реальные походы "во внешний API"
+# для демонстрации - считаем реальные походы во внешний API:
+_EXTERNAL_API_CALL_COUNT = 0
 
 
 def get_client() -> redis.Redis:
@@ -27,7 +28,7 @@ def get_client() -> redis.Redis:
 
 def slow_fetch_exchange_rate(base: str, target: str) -> float:
     """Дано: имитация похода во внешний API курсов валют. Не изменяйте эту
-    функцию — она также считает количество реальных вызовов в глобальной
+    функцию - она также считает количество реальных вызовов в глобальной
     переменной, это нужно для проверки в конце файла."""
     global _EXTERNAL_API_CALL_COUNT
     _EXTERNAL_API_CALL_COUNT += 1
@@ -40,13 +41,15 @@ def cache_key_for(base: str, target: str) -> str:
     return f"exchange_rate:{base}:{target}"
 
 
-def get_exchange_rate(r: redis.Redis, base: str, target: str, ttl_seconds: int) -> float:
+def get_exchange_rate(
+    r: redis.Redis, base: str, target: str, ttl_seconds: int
+) -> float:
     """
     TODO: реализовать cache-aside чтение курса валют:
       1. Проверить Redis по cache_key_for(base, target).
-      2. При HIT — вернуть float(значение) без похода во внешний API.
-      3. При MISS — вызвать slow_fetch_exchange_rate, сохранить результат
-         в Redis с TTL = ttl_seconds (параметр, не константа — это нужно
+      2. При HIT - вернуть float(значение) без похода во внешний API.
+      3. При MISS - вызвать slow_fetch_exchange_rate, сохранить результат
+         в Redis с TTL = ttl_seconds (параметр, не константа - это нужно
          для теста ниже с уменьшенным TTL), вернуть результат.
     """
     raise NotImplementedError("TODO: реализовать get_exchange_rate")
@@ -70,24 +73,29 @@ def main() -> None:
     print(f"TTL ключа сразу после записи: {ttl} сек")
     assert 0 < ttl <= EXCHANGE_RATE_TTL_SECONDS
 
-    print("\n=== Проверка самостоятельного истечения кеша (короткий TTL для теста) ===")
+    print(
+        "\n=== Проверка самостоятельного истечения кеша "
+        "(короткий TTL для теста) ==="
+    )
     r.delete(key)
     test_ttl = 1  # искусственно маленький TTL только для этой проверки
     calls_before = _EXTERNAL_API_CALL_COUNT
 
-    get_exchange_rate(r, "USD", "EUR", test_ttl)     # MISS -> реальный вызов API
+    get_exchange_rate(r, "USD", "EUR", test_ttl)  # MISS -> реальный вызов API
     get_exchange_rate(r, "USD", "EUR", test_ttl)     # HIT -> без вызова API
     calls_after_hit = _EXTERNAL_API_CALL_COUNT
-    assert calls_after_hit == calls_before + 1, "Второй вызов должен был попасть в кеш (HIT)"
+    assert (
+        calls_after_hit == calls_before + 1
+    ), "Второй вызов должен был попасть в кеш (HIT)"
 
     time.sleep(test_ttl + 0.2)
     get_exchange_rate(r, "USD", "EUR", test_ttl)     # ключ истёк -> снова MISS
     calls_after_expiry = _EXTERNAL_API_CALL_COUNT
     assert calls_after_expiry == calls_before + 2, (
-        "После истечения TTL ожидался новый реальный вызов slow_fetch_exchange_rate"
+        "После истечения TTL ожидался вызов slow_fetch_exchange_rate"
     )
 
-    print("OK: кеш действительно живёт ровно TTL секунд, не дольше и не короче.")
+    print("OK: кеш живет ровно TTL секунд, не дольше и не короче.")
 
 
 if __name__ == "__main__":

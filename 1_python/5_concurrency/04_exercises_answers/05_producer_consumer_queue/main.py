@@ -4,7 +4,9 @@ from __future__ import annotations
 import asyncio
 
 
-async def producer(queue: asyncio.Queue, n_items: int, n_consumers: int) -> None:
+async def producer(
+    queue: asyncio.Queue, n_items: int, n_consumers: int
+) -> None:
     for i in range(n_items):
         await queue.put(i)
     for _ in range(n_consumers):

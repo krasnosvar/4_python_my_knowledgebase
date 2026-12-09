@@ -51,7 +51,7 @@ git log --oneline --graph --all
 * 0fc9325 feat: add calculator with add()
 ```
 
-Хеши будут другими. Главное — история **линейная**, без `|\` и без
+Хеши будут другими. Главное: история **линейная**, без `|\` и без
 merge-коммита: это fast-forward. На `main` не было своих новых коммитов,
 поэтому Git просто передвинул указатель вперёд.
 
@@ -59,12 +59,13 @@ merge-коммита: это fast-forward. На `main` не было своих 
 cat calculator.py
 ```
 
-В файле обе функции — `add` и `subtract`.
+В файле обе функции: `add` и `subtract`.
 
 ## Подсказки
 
 - `git switch -c <имя>` создаёт ветку и сразу переключается на неё.
-- Сообщение `git merge` со словом `Fast-forward` — признак, что всё
+- Сообщение `git merge` со словом `Fast-forward` - признак, что всё
   сделано правильно.
 
-Решение: [../04_exercises_answers/02_branch_and_merge.md](../04_exercises_answers/02_branch_and_merge.md).
+Решение: [02_branch_and_merge.md
+](../04_exercises_answers/02_branch_and_merge.md).

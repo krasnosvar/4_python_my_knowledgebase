@@ -27,7 +27,9 @@ async def main() -> None:
 
     assert results == {i: f"data-{i}" for i in ids}
     checks_passed += 1
-    assert elapsed < 0.5, "20 запросов по 0.1s должны выполниться конкурентно, а не за 2s"
+    assert elapsed < 0.5, (
+        "20 запросов по 0.1s должны выполниться конкурентно, а не за 2s"
+    )
     checks_passed += 1
 
     print(f"Получено {len(results)} результатов за {elapsed:.2f}s")

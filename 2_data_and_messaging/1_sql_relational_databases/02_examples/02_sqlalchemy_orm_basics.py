@@ -75,7 +75,9 @@ def demo_read(session: Session) -> None:
     for author in authors:
         print(f"  {author}")
 
-    book = session.scalar(select(Book).where(Book.title == "Мастер и Маргарита"))
+    book = session.scalar(
+        select(Book).where(Book.title == "Мастер и Маргарита")
+    )
     print(f"\nНайдена книга: {book}")
 
 
@@ -90,7 +92,7 @@ def demo_update(session: Session, author_id: int) -> None:
 
 
 def demo_delete(session: Session, author_id: int) -> None:
-    """Delete: удаление автора вместе с книгами (каскад задан и в ORM, и в БД)."""
+    """Delete: удаление автора с книгами (каскад задан и в ORM, и в БД)."""
     author = session.get(Author, author_id)
     if author is None:
         return

@@ -39,7 +39,9 @@ def compare_time_to_first_result() -> None:
     gen_time = time.perf_counter() - start
 
     print("\nВремя получения первого результата:")
-    print(f"  список:    {list_time * 1000:.3f} мс (значение {first_from_list})")
+    print(
+        f"  список:    {list_time * 1000:.3f} мс (значение {first_from_list})"
+    )
     print(f"  генератор: {gen_time * 1000:.3f} мс (значение {first_from_gen})")
 
 

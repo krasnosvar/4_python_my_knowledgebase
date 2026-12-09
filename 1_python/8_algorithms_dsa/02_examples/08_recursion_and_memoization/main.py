@@ -62,7 +62,8 @@ def main() -> None:
     print(f"fib_memo({n}):       {memo_time:.5f}s")
     print(f"fib_tabulation({n}): {tab_time:.5f}s")
 
-    print(f"\ncoin_change([1,5,10,25], 63) = {coin_change([1, 5, 10, 25], 63)}")  # 6 (25+25+10+1+1+1)
+    coins_res = coin_change([1, 5, 10, 25], 63)
+    print(f"\ncoin_change([1,5,10,25], 63) = {coins_res}")  # 6 (25+25+10+1+1+1)
 
 
 if __name__ == "__main__":

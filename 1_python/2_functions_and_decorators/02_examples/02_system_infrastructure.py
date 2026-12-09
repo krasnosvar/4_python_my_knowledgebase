@@ -8,7 +8,9 @@ from functools import wraps
 
 
 def retry(times: int, delay: float = 0.1, backoff: float = 2.0):
-    """Фабрика декораторов: повторяет вызов до `times` раз с растущей паузой между попытками."""
+    """Фабрика декораторов: повторяет вызов до `times` раз
+    с растущей паузой между попытками.
+    """
 
     def decorator(func):
         @wraps(func)
@@ -18,7 +20,8 @@ def retry(times: int, delay: float = 0.1, backoff: float = 2.0):
             for attempt in range(1, times + 1):
                 try:
                     return func(*args, **kwargs)
-                except Exception as exc:  # noqa: BLE001 - демонстрационный retry
+                except Exception as exc:  # noqa: BLE001
+                    # демонстрационный retry
                     last_exc = exc
                     print(f"  попытка {attempt}/{times} не удалась: {exc}")
                     if attempt < times:
@@ -57,7 +60,8 @@ class ManagedConnection:
 
     def __exit__(self, exc_type, exc_value, traceback) -> bool:
         self.is_open = False
-        print(f"Соединение '{self.name}' закрыто (было исключение: {exc_type is not None})")
+        has_exc = exc_type is not None
+        print(f"Соединение '{self.name}' закрыто (было исключение: {has_exc})")
         return False  # исключение не подавляем, пусть летит дальше
 
     def query(self, sql: str) -> str:
@@ -81,4 +85,5 @@ if __name__ == "__main__":
     except ValueError as exc:
         print(f"Исключение поймано снаружи with: {exc}")
 
-    random.seed(0)  # для воспроизводимости, если бы использовался random где-то ещё
+    # для воспроизводимости, если бы random использовался где-то ещё
+    random.seed(0)

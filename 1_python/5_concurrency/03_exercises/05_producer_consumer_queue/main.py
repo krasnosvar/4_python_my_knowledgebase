@@ -10,7 +10,9 @@ from __future__ import annotations
 import asyncio
 
 
-async def producer(queue: asyncio.Queue, n_items: int, n_consumers: int) -> None:
+async def producer(
+    queue: asyncio.Queue, n_items: int, n_consumers: int
+) -> None:
     """
     TODO: положить в очередь числа от 0 до n_items - 1, а затем положить
     n_consumers штук None (по одному sentinel на каждого consumer'а, чтобы
@@ -21,7 +23,7 @@ async def producer(queue: asyncio.Queue, n_items: int, n_consumers: int) -> None
 
 async def consumer(queue: asyncio.Queue, results: list[int]) -> None:
     """
-    TODO: в цикле await queue.get(), пока не придёт None (sentinel) —
+    TODO: в цикле await queue.get(), пока не придёт None (sentinel):
     тогда выйти из цикла. Для каждого полученного числа добавить в
     results его квадрат. Не забыть queue.task_done() после обработки
     каждого элемента (включая sentinel).

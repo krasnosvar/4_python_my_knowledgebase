@@ -55,7 +55,12 @@ class EmailNotifier:
 
 
 class OrderProcessor:
-    def __init__(self, validator: OrderValidator, repo: Repository, notifier: Notifier) -> None:
+    def __init__(
+        self,
+        validator: OrderValidator,
+        repo: Repository,
+        notifier: Notifier,
+    ) -> None:
         self._validator = validator
         self._repo = repo
         self._notifier = notifier
@@ -70,8 +75,11 @@ if __name__ == "__main__":
     price = Money(150000) + Money(29900)  # 1500.00 + 299.00 руб
     print("Итого:", price)
 
-    processor = OrderProcessor(OrderValidator(), DatabaseRepository(), EmailNotifier())
+    processor = OrderProcessor(
+        OrderValidator(), DatabaseRepository(), EmailNotifier()
+    )
     processor.process("A-1001", ["ноутбук", "мышь"], price)
 
     # OrderProcessorBad делает то же самое, но три ответственности нельзя
-    # ни протестировать по отдельности, ни подменить в тестах без реальной БД/почты.
+    # ни протестировать по отдельности, ни подменить в тестах
+    # без реальной БД/почты.

@@ -32,9 +32,13 @@ if __name__ == "__main__":
     except ValueError:
         pass
     else:
-        raise AssertionError("FAIL: исключение должно было пробрасываться наружу")
+        raise AssertionError(
+            "FAIL: исключение должно было пробрасываться наружу"
+        )
 
-    assert events == ["open:cache", "close:cache"], f"FAIL: очистка не произошла: {events}"
+    assert events == ["open:cache", "close:cache"], (
+        f"FAIL: очистка не произошла: {events}"
+    )
     checks_passed += 1
 
     print(f"\n{checks_passed}/{total_checks} проверок пройдено")

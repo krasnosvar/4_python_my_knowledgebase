@@ -16,8 +16,9 @@ def sort_by_salary_desc(items):
 
 
 def sort_by_department_then_name(items):
-    # TODO: верните новый список записей, отсортированный сначала по department (по возрастанию),
-    # затем по name (по возрастанию) - составной ключ через lambda, возвращающую кортеж.
+    # TODO: верните новый список записей, отсортированный сначала
+    # по department (по возрастанию), затем по name (по возрастанию) -
+    # составной ключ через lambda, возвращающую кортеж.
     raise NotImplementedError
 
 
@@ -26,7 +27,9 @@ if __name__ == "__main__":
     total_checks = 2
 
     by_salary = sort_by_salary_desc(records)
-    assert [r["name"] for r in by_salary] == ["Иван", "Пётр", "Анна", "Мария"], (
+    assert [r["name"] for r in by_salary] == [
+        "Иван", "Пётр", "Анна", "Мария"
+    ], (
         f"FAIL: {[r['name'] for r in by_salary]}"
     )
     checks_passed += 1

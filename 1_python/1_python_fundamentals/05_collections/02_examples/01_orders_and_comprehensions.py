@@ -34,10 +34,22 @@ for tag, count in tag_counts.items():
 
 # 3. Обработка заказов через comprehensions
 raw_orders = [
-    {"id": 1, "product": "Клавиатура", "price": 45.0, "qty": 2, "status": "paid"},
-    {"id": 2, "product": "Мышь", "price": 20.0, "qty": 1, "status": "pending"},
-    {"id": 3, "product": "Монитор", "price": 199.99, "qty": 1, "status": "paid"},
-    {"id": 4, "product": "Коврик", "price": 9.5, "qty": 3, "status": "cancelled"},
+    {
+        "id": 1, "product": "Клавиатура",
+        "price": 45.0, "qty": 2, "status": "paid",
+    },
+    {
+        "id": 2, "product": "Мышь",
+        "price": 20.0, "qty": 1, "status": "pending",
+    },
+    {
+        "id": 3, "product": "Монитор",
+        "price": 199.99, "qty": 1, "status": "paid",
+    },
+    {
+        "id": 4, "product": "Коврик",
+        "price": 9.5, "qty": 3, "status": "cancelled",
+    },
 ]
 
 # List comprehension: создаём новый список словарей с полем total
@@ -77,8 +89,15 @@ for event in events:
     match event:
         case {"type": "order_created", "order_id": order_id}:
             print(f"  Создан заказ #{order_id}")
-        case {"type": "payment_failed", "order_id": order_id, "retries": r} if r >= 3:
-            print(f"  Заказ #{order_id}: сбой оплаты после {r} попыток, эскалация")
+        case {
+            "type": "payment_failed",
+            "order_id": order_id,
+            "retries": r,
+        } if r >= 3:
+            print(
+                f"  Заказ #{order_id}: сбой оплаты "
+                f"после {r} попыток, эскалация"
+            )
         case {"type": "payment_failed", "order_id": order_id}:
             print(f"  Заказ #{order_id}: повторная попытка оплаты")
         case _:

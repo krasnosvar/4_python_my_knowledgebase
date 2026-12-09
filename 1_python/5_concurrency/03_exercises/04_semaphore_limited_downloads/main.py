@@ -14,7 +14,7 @@ async def download(file_id: int, sem: asyncio.Semaphore, active: dict) -> str:
     TODO:
       1. Захватить семафор (async with sem).
       2. Увеличить active["count"], обновить active["max"] = max(...).
-      3. await asyncio.sleep(0.05) — имитация скачивания.
+      3. await asyncio.sleep(0.05): имитация скачивания.
       4. Уменьшить active["count"].
       5. Вернуть f"file-{file_id}-downloaded".
     """

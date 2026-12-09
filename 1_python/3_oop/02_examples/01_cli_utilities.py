@@ -1,4 +1,6 @@
-"""Система CLI-команд на Protocol (утиная типизация) и dataclass для конфигурации."""
+"""Система CLI-команд на Protocol (утиная типизация)
+и dataclass для конфигурации.
+"""
 
 from dataclasses import dataclass, field
 from typing import Protocol
@@ -11,7 +13,9 @@ class CliConfig:
 
 
 class Command(Protocol):
-    """Любой объект с такой сигнатурой run() подходит — без явного наследования."""
+    """Любой объект с такой сигнатурой run() подходит -
+    без явного наследования.
+    """
 
     name: str
 

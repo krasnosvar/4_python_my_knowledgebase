@@ -18,7 +18,7 @@
   обязан быть идемпотентным (повторная обработка одного и того же order_id
   не должна портить результат).
 
-Важный нюанс про сам commit(): committed offset в Kafka - это ЕДИНОЕ число-курсор
+Важный нюанс: committed offset в Kafka - это ЕДИНОЕ число-курсор
 на партицию ("всё до этой позиции обработано"), а не отметка "вот это конкретное
 сообщение подтверждено" по каждому сообщению отдельно. Из этого следует, что
 если сообщение провалило обработку, а следующее за ним - обработалось успешно
@@ -40,7 +40,9 @@ import logging
 
 from aiokafka import AIOKafkaConsumer
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+)
 logger = logging.getLogger("kafka-consumer")
 
 BOOTSTRAP_SERVERS = "localhost:9092"
@@ -49,7 +51,7 @@ GROUP_ID = "orders-processing-group"
 
 
 def process_order(order: dict) -> None:
-    """Имитация обработки события заказа (запись в БД, вызов другого сервиса и т.п.)."""
+    """Имитация обработки заказа (запись в БД, вызов сервиса и т.п.)."""
     logger.info(
         "обработано: order_id=%s event=%s amount=%s",
         order["order_id"],
@@ -66,7 +68,8 @@ async def consume_orders() -> None:
         # Отключаем авто-коммит - коммитить offset будем сами, вручную,
         # и только после успешной обработки. См. пояснение в docstring выше.
         enable_auto_commit=False,
-        auto_offset_reset="earliest",  # для новой группы - читать с начала топика
+        # для новой группы - читать с начала топика:
+        auto_offset_reset="earliest",
         value_deserializer=lambda v: json.loads(v.decode("utf-8")),
         key_deserializer=lambda k: k.decode("utf-8") if k is not None else None,
     )
@@ -91,8 +94,8 @@ async def consume_orders() -> None:
                 # см. пояснение в docstring про то, что commit - это курсор,
                 # а не отметка по каждому сообщению. Останавливаем consumer.
                 logger.exception(
-                    "ошибка обработки partition=%d offset=%d, offset НЕ закоммичен - "
-                    "останавливаемся, чтобы не закоммитить мимо этого сообщения",
+                    "ошибка partition=%d offset=%d, offset НЕ закоммичен - "
+                    "останавливаемся, чтобы не пропустить сообщение",
                     message.partition,
                     message.offset,
                 )

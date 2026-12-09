@@ -10,7 +10,8 @@
    "баланс не может уйти в минус" -- это же гарантирует и CHECK в schema.sql).
 
 Запуск: python 01_transactions_bank_transfer.py
-Перед запуском: docker compose up -d, затем применить schema.sql (см. README.md).
+Перед запуском: docker compose up -d, затем применить schema.sql
+(см. README.md).
 """
 from __future__ import annotations
 
@@ -44,7 +45,8 @@ def reset_demo_balances(conn: Connection) -> None:
 def print_balances(conn: Connection, label: str) -> None:
     with conn.cursor() as cur:
         cur.execute(
-            "SELECT name, balance FROM accounts WHERE name IN ('Alice', 'Bob', 'Carol') ORDER BY name"
+            "SELECT name, balance FROM accounts "
+            "WHERE name IN ('Alice', 'Bob', 'Carol') ORDER BY name"
         )
         rows = cur.fetchall()
     print(f"\n--- {label} ---")
@@ -52,7 +54,9 @@ def print_balances(conn: Connection, label: str) -> None:
         print(f"  {name}: {balance}")
 
 
-def transfer_money(conn: Connection, from_name: str, to_name: str, amount: float) -> None:
+def transfer_money(
+    conn: Connection, from_name: str, to_name: str, amount: float
+) -> None:
     """Атомарный перевод денег между счетами.
 
     Обе операции (списание и зачисление) выполняются в рамках одной
@@ -80,7 +84,8 @@ def transfer_money(conn: Connection, from_name: str, to_name: str, amount: float
             # блокировку строки, взятую SELECT ... FOR UPDATE.
             conn.rollback()
             raise InsufficientFundsError(
-                f"У {from_name} недостаточно средств: {current_balance} < {amount}"
+                f"У {from_name} недостаточно средств: "
+                f"{current_balance} < {amount}"
             )
 
         cur.execute(
@@ -140,7 +145,9 @@ def main() -> None:
 
         print("\n=== 1. Корректный перевод в одной транзакции ===")
         transfer_money(conn, "Alice", "Bob", 200.00)
-        print_balances(conn, "После перевода Alice -> Bob (200), сумма сохранена")
+        print_balances(
+            conn, "После перевода Alice -> Bob (200), сумма сохранена"
+        )
 
         print("\n=== 2. Перевод с недостатком средств: rollback ===")
         try:
@@ -152,12 +159,14 @@ def main() -> None:
         print("\n=== 3. Антипаттерн: два отдельных autocommit-запроса ===")
         reset_demo_balances(conn)
         try:
-            transfer_money_unsafe_autocommit(conn, "Alice", "Bob", 200.00, simulate_crash=True)
+            transfer_money_unsafe_autocommit(
+                conn, "Alice", "Bob", 200.00, simulate_crash=True
+            )
         except RuntimeError as exc:
             print(f"'Сбой' приложения: {exc}")
         print_balances(
             conn,
-            "После 'сбоя' -- у Alice деньги списаны, Bob их НЕ получил (данные испорчены)",
+            "После 'сбоя' - у Alice списано, Bob НЕ получил (данные испорчены)",
         )
 
         reset_demo_balances(conn)

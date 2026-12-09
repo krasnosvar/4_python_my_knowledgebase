@@ -18,7 +18,9 @@ class Item(Base):
     description: Mapped[str | None] = mapped_column(String(500), nullable=True)
     price: Mapped[float] = mapped_column(Float, nullable=False)
     created_at: Mapped[datetime] = mapped_column(default=utcnow)
-    # Поле уже добавлено в модель — задание в том, чтобы написать миграцию,
+    # Поле уже добавлено в модель - задание в том, чтобы написать миграцию,
     # которая добавит эту колонку в уже существующую таблицу items
     # (см. TODO в alembic/versions/0002_add_in_stock_column.py).
-    in_stock: Mapped[bool] = mapped_column(Boolean, default=True, server_default="1")
+    in_stock: Mapped[bool] = mapped_column(
+        Boolean, default=True, server_default="1"
+    )

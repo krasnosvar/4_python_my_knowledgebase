@@ -8,7 +8,9 @@ class JSONSerializableMixin:
     """Добавляет одну возможность: сериализацию публичных полей в JSON."""
 
     def to_json(self) -> str:
-        public_fields = {k: v for k, v in self.__dict__.items() if not k.startswith("_")}
+        public_fields = {
+            k: v for k, v in self.__dict__.items() if not k.startswith("_")
+        }
         return json.dumps(public_fields, ensure_ascii=False)
 
 
@@ -47,4 +49,5 @@ if __name__ == "__main__":
     print("json:", db.to_json())
 
     # LoggingMixin стоит первым в списке родителей -> его log() и check_health()
-    # (унаследованный от BaseService через MRO) видны раньше JSONSerializableMixin.
+    # (унаследованный от BaseService через MRO) видны раньше
+    # JSONSerializableMixin.

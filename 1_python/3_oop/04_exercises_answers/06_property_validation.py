@@ -46,9 +46,15 @@ def main() -> None:
 
     checks = [
         (account.balance == 150, "deposit увеличивает баланс через property"),
-        (setter_rejected_negative, "прямое присвоение отрицательного баланса запрещено"),
+        (
+            setter_rejected_negative,
+            "прямое присвоение отрицательного баланса запрещено",
+        ),
         (withdraw_rejected_overdraft, "withdraw не допускает уход в минус"),
-        (account.balance == 150, "баланс не изменился после отклонённых операций"),
+        (
+            account.balance == 150,
+            "баланс не изменился после отклонённых операций",
+        ),
     ]
 
     checks_passed = 0

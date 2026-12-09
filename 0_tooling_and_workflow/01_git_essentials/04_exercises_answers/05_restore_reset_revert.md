@@ -1,8 +1,9 @@
 # Решение: упражнение 5. restore, reset и revert
 
-Условие: [../03_exercises/05_restore_reset_revert.md](../03_exercises/05_restore_reset_revert.md).
+Условие: [05_restore_reset_revert.md
+](../03_exercises/05_restore_reset_revert.md).
 
-## 1. restore — отменить незакоммиченную правку
+## 1. restore - отменить незакоммиченную правку
 
 ```bash
 cd ~/git-practice/ex05
@@ -14,7 +15,7 @@ cat scratch.py
 ORIGINAL = "keep me"
 ```
 
-## 2. restore --staged — убрать файл из staging area
+## 2. restore --staged - убрать файл из staging area
 
 ```bash
 echo "TEMP = 1" > draft.py
@@ -35,7 +36,7 @@ git status --short
 ?? draft.py
 ```
 
-## 3. revert — отменить опубликованный коммит
+## 3. revert - отменить опубликованный коммит
 
 Находим хеш нужного коммита:
 
@@ -62,7 +63,7 @@ def build_report():
     return "report v2"
 ```
 
-## 4. reset — убрать локальный коммит
+## 4. reset - убрать локальный коммит
 
 ```bash
 git add draft.py

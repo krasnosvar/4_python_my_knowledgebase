@@ -15,7 +15,9 @@ import logging
 
 from aiokafka import AIOKafkaConsumer
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+)
 logger = logging.getLogger("ex1-consumer")
 
 BOOTSTRAP_SERVERS = "localhost:9092"

@@ -5,7 +5,9 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 
-def fibonacci(max_terms: int | None = None, max_value: int | None = None) -> Iterator[int]:
+def fibonacci(
+    max_terms: int | None = None, max_value: int | None = None
+) -> Iterator[int]:
     a, b = 0, 1
     count = 0
     while True:

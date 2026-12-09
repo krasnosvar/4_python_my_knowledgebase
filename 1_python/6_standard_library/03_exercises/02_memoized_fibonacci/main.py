@@ -22,7 +22,7 @@ def fib(n: int) -> int:
 def cache_stats() -> str:
     """
     TODO: вернуть строковое представление fib.cache_info().
-    Если fib не задекорирована lru_cache — атрибута cache_info не будет,
+    Если fib не задекорирована lru_cache: атрибута cache_info не будет,
     это тоже проверка того, что декоратор применён.
     """
     raise NotImplementedError

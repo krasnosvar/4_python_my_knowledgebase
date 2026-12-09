@@ -8,7 +8,9 @@ TODO: реализуйте build_greeting так, чтобы она ВОЗВРА
 
 
 def build_greeting(name: str, age: int, city: str) -> str:
-    raise NotImplementedError("Соберите строку '<name>-<age>-<city>' через дефис")
+    raise NotImplementedError(
+        "Соберите строку '<name>-<age>-<city>' через дефис"
+    )
 
 
 def _self_check() -> None:

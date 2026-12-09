@@ -41,7 +41,9 @@ def reset_stock(product_name: str, stock: int) -> None:
 def get_stock(product_name: str) -> int:
     with psycopg.connect(PG_DSN, autocommit=True) as conn:
         with conn.cursor() as cur:
-            cur.execute("SELECT stock FROM products WHERE name = %s", (product_name,))
+            cur.execute(
+                "SELECT stock FROM products WHERE name = %s", (product_name,)
+            )
             (stock,) = cur.fetchone()
     return stock
 
@@ -107,12 +109,16 @@ def run_concurrent_demo(decrement_fn, initial_stock: int, workers: int) -> int:
 
 if __name__ == "__main__":
     print("=== Pessimistic locking (SELECT ... FOR UPDATE) ===")
-    final = run_concurrent_demo(decrement_stock_pessimistic, initial_stock=5, workers=10)
+    final = run_concurrent_demo(
+        decrement_stock_pessimistic, initial_stock=5, workers=10
+    )
     assert final >= 0, "Сток не должен уходить в минус!"
     assert final == 0, "При 10 воркерах на 5 единиц стока итог должен быть 0"
 
     print("\n=== Optimistic locking (version column) ===")
-    final = run_concurrent_demo(decrement_stock_optimistic, initial_stock=5, workers=10)
+    final = run_concurrent_demo(
+        decrement_stock_optimistic, initial_stock=5, workers=10
+    )
     assert final >= 0, "Сток не должен уходить в минус!"
     assert final == 0, "При 10 воркерах на 5 единиц стока итог должен быть 0"
 

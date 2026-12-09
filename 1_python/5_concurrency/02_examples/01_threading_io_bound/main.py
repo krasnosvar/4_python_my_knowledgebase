@@ -12,7 +12,7 @@ import time
 
 def fake_network_call(name: str, delay: float) -> None:
     print(f"[{name}] запрос отправлен")
-    time.sleep(delay)  # имитация ожидания ответа от сети — GIL освобождается
+    time.sleep(delay)  # ожидание ответа от сети: GIL освобождается
     print(f"[{name}] ответ получен")
 
 
@@ -45,7 +45,9 @@ def main() -> None:
     thr_time = threaded(urls)
     print(f"\nВ потоках: {thr_time:.2f}s")
 
-    assert thr_time < seq_time / 2, "потоки должны дать заметное ускорение на I/O-bound"
+    assert thr_time < seq_time / 2, (
+        "потоки должны дать заметное ускорение на I/O-bound"
+    )
 
 
 if __name__ == "__main__":

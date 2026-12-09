@@ -34,14 +34,16 @@ def cache_key_for(product_id: int) -> str:
     return f"product:{product_id}"
 
 
-def cached_get_product(r: redis.Redis, product_id: int) -> dict[str, Any] | None:
+def cached_get_product(
+    r: redis.Redis, product_id: int
+) -> dict[str, Any] | None:
     """
     TODO: реализовать cache-aside чтение:
       1. Проверить Redis по ключу cache_key_for(product_id).
-      2. Если есть (cache HIT) — вернуть распарсенное значение, не вызывая
+      2. Если есть (cache HIT) - вернуть распарсенное значение, не вызывая
          slow_fetch_product вообще.
-      3. Если нет (cache MISS) — вызвать slow_fetch_product, если результат
-         не None — сохранить его в Redis с TTL = PRODUCT_CACHE_TTL_SECONDS,
+      3. Если нет (cache MISS) - вызвать slow_fetch_product, если результат
+         не None - сохранить его в Redis с TTL = PRODUCT_CACHE_TTL_SECONDS,
          и вернуть результат.
     """
     raise NotImplementedError("TODO: реализовать cached_get_product")
@@ -73,7 +75,7 @@ def main() -> None:
     print(f"Результат: {product}, время: {elapsed_warm:.4f}с")
 
     assert elapsed_warm < elapsed_cold / 2, (
-        "Тёплый вызов должен быть значительно быстрее холодного — "
+        "Тёплый вызов должен быть значительно быстрее холодного - "
         "проверьте, что cached_get_product действительно читает из кеша "
         "при cache HIT, не вызывая slow_fetch_product."
     )

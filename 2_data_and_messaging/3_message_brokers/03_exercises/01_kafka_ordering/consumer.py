@@ -16,7 +16,9 @@ import logging
 
 from aiokafka import AIOKafkaConsumer
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+)
 logger = logging.getLogger("ex1-consumer")
 
 BOOTSTRAP_SERVERS = "localhost:9092"
@@ -55,7 +57,9 @@ async def consume_and_verify() -> None:
         #
         # TODO: для каждого полученного сообщения достань user_id, seq и
         # partition и добавь в seen. Залогируй partition/key/seq.
-        raise NotImplementedError("реализуй цикл чтения с остановкой по таймауту")
+        raise NotImplementedError(
+            "реализуй цикл чтения с остановкой по таймауту"
+        )
     finally:
         await consumer.stop()
 
@@ -64,7 +68,9 @@ async def consume_and_verify() -> None:
     #   2. значения seq идут строго по возрастанию в порядке чтения.
     # Выведи результат проверки (OK / FAIL) для каждого user_id.
     for user_id, entries in seen.items():
-        raise NotImplementedError("проверь порядок и партицию для каждого user_id")
+        raise NotImplementedError(
+            "проверь порядок и партицию для каждого user_id"
+        )
 
 
 if __name__ == "__main__":

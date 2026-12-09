@@ -1,7 +1,7 @@
 """
 Задача:
   1. Зарегистрировать кастомный маркер "slow" (через pytest.ini рядом с
-     этим файлом — файл уже создан, но нужно дописать в него маркер).
+     этим файлом: файл уже создан, но нужно дописать в него маркер).
   2. Пометить тест heavy_sum маркером @pytest.mark.slow.
   3. Добавить тест, который пропускается (skip) на платформах, отличных
      от текущей (используй sys.platform и @pytest.mark.skipif с обратным
@@ -31,7 +31,11 @@ def test_heavy_sum_matches_quick_sum():
 
 def test_platform_specific():
     """
-    TODO: добавить @pytest.mark.skipif(sys.platform not in {"linux", "darwin", "win32"}, ...)
+    TODO: добавить декоратор:
+    @pytest.mark.skipif(
+        sys.platform not in {"linux", "darwin", "win32"},
+        reason="неизвестная платформа",
+    )
     таким образом, чтобы тест пропускался только на неизвестной платформе
     (на практике будет выполняться всегда на linux/macOS/Windows).
     """

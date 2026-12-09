@@ -21,7 +21,9 @@ if __name__ == "__main__":
 
     buggy = make_multipliers_buggy()
     buggy_results = [f(10) for f in buggy]
-    assert buggy_results == [30, 30, 30], f"ожидали баг с [30, 30, 30], получили {buggy_results}"
+    assert buggy_results == [30, 30, 30], (
+        f"ожидали баг с [30, 30, 30], получили {buggy_results}"
+    )
     checks_passed += 1
 
     fixed = make_multipliers_fixed()

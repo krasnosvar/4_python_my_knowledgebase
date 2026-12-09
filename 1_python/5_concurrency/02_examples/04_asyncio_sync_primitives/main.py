@@ -23,7 +23,9 @@ async def demo_lock() -> None:
                 print(f"{who}: недостаточно средств")
 
     await asyncio.gather(withdraw("Alice", 80), withdraw("Bob", 80))
-    assert balance["amount"] >= 0, "баланс не должен уходить в минус при защите Lock'ом"
+    assert balance["amount"] >= 0, (
+        "баланс не должен уходить в минус при защите Lock"
+    )
 
 
 async def demo_semaphore() -> None:

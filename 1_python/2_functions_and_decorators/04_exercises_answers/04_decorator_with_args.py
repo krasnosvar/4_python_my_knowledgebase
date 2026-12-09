@@ -43,12 +43,16 @@ if __name__ == "__main__":
 
     assert eventually_succeeds() == "готово"
     checks_passed += 1
-    assert _calls_made["count"] == 3, f"FAIL: сделано попыток {_calls_made['count']}"
+    assert _calls_made["count"] == 3, (
+        f"FAIL: сделано попыток {_calls_made['count']}"
+    )
     checks_passed += 1
 
     try:
         always_fails()
-        raise AssertionError("FAIL: ожидалось исключение после исчерпания попыток")
+        raise AssertionError(
+            "FAIL: ожидалось исключение после исчерпания попыток"
+        )
     except RuntimeError:
         pass
 

@@ -4,9 +4,11 @@ from dataclasses import dataclass, field
 
 
 class ManualPoint:
-    """Рукописная версия — для сравнения."""
+    """Рукописная версия - для сравнения."""
 
-    def __init__(self, x: float, y: float, tags: list[str] | None = None) -> None:
+    def __init__(
+        self, x: float, y: float, tags: list[str] | None = None
+    ) -> None:
         self.x = x
         self.y = y
         self.tags = tags if tags is not None else []
@@ -33,10 +35,22 @@ def main() -> None:
     p1.tags.append("origin-ish")
 
     checks = [
-        (p1 == Point(1, 2, ["origin-ish"]), "dataclass __eq__ сравнивает по значению"),
-        (p2.tags == [], "у p2 свой независимый список tags (default_factory сработал)"),
-        (repr(Point(1, 2)) == "Point(x=1, y=2, tags=[])", "автосгенерированный __repr__"),
-        (ManualPoint(1, 2) == ManualPoint(1, 2), "сверка: ручная версия ведёт себя так же"),
+        (
+            p1 == Point(1, 2, ["origin-ish"]),
+            "dataclass __eq__ сравнивает по значению",
+        ),
+        (
+            p2.tags == [],
+            "у p2 свой независимый список tags (default_factory сработал)",
+        ),
+        (
+            repr(Point(1, 2)) == "Point(x=1, y=2, tags=[])",
+            "автосгенерированный __repr__",
+        ),
+        (
+            ManualPoint(1, 2) == ManualPoint(1, 2),
+            "сверка: ручная версия ведёт себя так же",
+        ),
     ]
 
     checks_passed = 0

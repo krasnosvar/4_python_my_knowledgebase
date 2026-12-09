@@ -26,7 +26,9 @@ def group_by_department(employees: list[Employee]) -> dict[str, list[str]]:
     sorted_employees = sorted(employees, key=itemgetter("department"))
 
     result: dict[str, list[str]] = {}
-    for department, group in groupby(sorted_employees, key=itemgetter("department")):
+    for department, group in groupby(
+        sorted_employees, key=itemgetter("department")
+    ):
         result[department] = [employee["name"] for employee in group]
     return result
 
@@ -37,9 +39,11 @@ def main() -> None:
 
     result = group_by_department(EMPLOYEES)
 
-    assert set(result.keys()) == {"Engineering", "Sales", "Marketing"}, result.keys()
+    expected_depts = {"Engineering", "Sales", "Marketing"}
+    assert set(result.keys()) == expected_depts, result.keys()
     checks_passed += 1
-    assert sorted(result["Engineering"]) == ["Алиса", "Виктор", "Елена"], result["Engineering"]
+    expected_eng = ["Алиса", "Виктор", "Елена"]
+    assert sorted(result["Engineering"]) == expected_eng, result["Engineering"]
     checks_passed += 1
     assert sorted(result["Sales"]) == ["Борис", "Дмитрий"], result["Sales"]
     checks_passed += 1

@@ -8,7 +8,9 @@ TODO: реализуйте sum_even_numbers так, чтобы она возвр
 
 
 def sum_even_numbers(numbers: list) -> int:
-    raise NotImplementedError("Пройдитесь циклом for, пропуская нечётные через continue")
+    raise NotImplementedError(
+        "Пройдитесь циклом for, пропуская нечётные через continue"
+    )
 
 
 def _self_check() -> None:

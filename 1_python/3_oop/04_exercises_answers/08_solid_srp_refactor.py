@@ -24,7 +24,10 @@ class PasswordHasher:
 
 class WelcomeEmailSender:
     def send(self, email: str, hashed_password: str) -> str:
-        return f"Добро пожаловать, {email}! (пароль захеширован: {hashed_password})"
+        return (
+            f"Добро пожаловать, {email}! "
+            f"(пароль захеширован: {hashed_password})"
+        )
 
 
 class RegistrationService:
@@ -45,7 +48,9 @@ class RegistrationService:
 
 
 def main() -> None:
-    service = RegistrationService(PasswordValidator(), PasswordHasher(), WelcomeEmailSender())
+    service = RegistrationService(
+        PasswordValidator(), PasswordHasher(), WelcomeEmailSender()
+    )
 
     result = service.register("user@example.com", "supersecret")
 
@@ -55,14 +60,28 @@ def main() -> None:
     except ValueError:
         rejected_short_password = True
 
-    reference = RegistrationServiceBad().register("user@example.com", "supersecret")
+    reference = RegistrationServiceBad().register(
+        "user@example.com", "supersecret"
+    )
 
     checks = [
-        (result == reference, "результат совпадает с эталонным (плохим) поведением"),
-        (rejected_short_password, "короткий пароль отклоняется через PasswordValidator"),
-        (hasattr(PasswordValidator(), "validate"), "есть отдельный класс-валидатор"),
+        (
+            result == reference,
+            "результат совпадает с эталонным (плохим) поведением",
+        ),
+        (
+            rejected_short_password,
+            "короткий пароль отклоняется через PasswordValidator",
+        ),
+        (
+            hasattr(PasswordValidator(), "validate"),
+            "есть отдельный класс-валидатор",
+        ),
         (hasattr(PasswordHasher(), "hash"), "есть отдельный класс-хешер"),
-        (hasattr(WelcomeEmailSender(), "send"), "есть отдельный класс-отправитель"),
+        (
+            hasattr(WelcomeEmailSender(), "send"),
+            "есть отдельный класс-отправитель",
+        ),
     ]
 
     checks_passed = 0

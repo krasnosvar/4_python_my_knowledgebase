@@ -1,8 +1,8 @@
 """
 Задача: используя cProfile, определить, какая из двух функций внутри
-do_work() расходует больше суммарного времени (tottime), и вернуть её имя.
+do_work() расходует больше собственного времени (tottime), и вернуть её имя.
 
-Запусти: python main.py
+Запусти: python3 main.py
 """
 from __future__ import annotations
 
@@ -31,10 +31,10 @@ def find_slowest_function() -> str:
     TODO:
       1. Создать profiler = cProfile.Profile(), profiler.enable(),
          вызвать do_work(), profiler.disable().
-      2. Построить pstats.Stats(profiler), отсортировать по "tottime".
-      3. Найти функцию с наибольшим tottime среди fast_part/slow_part —
-         stats.stats — это словарь {(filename, lineno, func_name): (cc, nc, tt, ct, callers)}.
-         Отфильтровать записи, где func_name in {"fast_part", "slow_part"},
+      2. Построить stats = pstats.Stats(profiler).
+      3. Найти функцию с наибольшим tottime среди fast_part и slow_part:
+         stats.stats - словарь {(file, line, name): (cc, nc, tt, ct, callers)}.
+         Отфильтровать записи, где name in {"fast_part", "slow_part"},
          сравнить их tt (индекс 2 в кортеже).
       4. Вернуть имя функции с наибольшим tt.
     """
@@ -45,7 +45,9 @@ def main() -> None:
     checks_passed = 0
     total_checks = 1
     slowest = find_slowest_function()
-    assert slowest == "slow_part", f"ожидали 'slow_part', получили {slowest!r}"
+    assert slowest == "slow_part", (
+        f"ожидали 'slow_part', получили {slowest!r}"
+    )
     checks_passed += 1
     print(f"Самая медленная функция по tottime: {slowest}")
     print(f"{checks_passed}/{total_checks} проверок пройдено")

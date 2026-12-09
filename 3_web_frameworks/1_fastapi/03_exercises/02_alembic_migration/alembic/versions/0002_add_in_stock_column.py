@@ -19,12 +19,14 @@ depends_on: Union[str, Sequence[str], None] = None
 def upgrade() -> None:
     # TODO: добавь колонку in_stock (Boolean, NOT NULL) к таблице items.
     # Важно: у уже существующих строк нет значения для новой NOT NULL колонки,
-    # поэтому нужен server_default (значение по умолчанию на стороне БД) —
+    # поэтому нужен server_default (значение по умолчанию на стороне БД) -
     # без него для существующих строк добавление NOT NULL колонки упадёт.
     #
     # op.add_column(
     #     "items",
-    #     sa.Column("in_stock", sa.Boolean(), nullable=False, server_default="1"),
+    #     sa.Column(
+    #         "in_stock", sa.Boolean(), nullable=False, server_default="1"
+    #     ),
     # )
     pass
 

@@ -23,7 +23,8 @@ def demo_read_write_and_walk() -> None:
         (root / "logs").mkdir(parents=True, exist_ok=True)
 
         for i in range(3):
-            (root / "logs" / f"app_{i}.log").write_text(f"line {i}\n", encoding="utf-8")
+            file_p = root / "logs" / f"app_{i}.log"
+            file_p.write_text(f"line {i}\n", encoding="utf-8")
         (root / "logs" / "readme.txt").write_text("not a log", encoding="utf-8")
 
         print("iterdir:")
@@ -33,7 +34,8 @@ def demo_read_write_and_walk() -> None:
         print("glob *.log:")
         log_files = sorted((root / "logs").glob("*.log"))
         for path in log_files:
-            print(" ", path.name, "->", path.read_text(encoding="utf-8").strip())
+            content = path.read_text(encoding="utf-8").strip()
+            print(" ", path.name, "->", content)
 
         assert len(log_files) == 3
 

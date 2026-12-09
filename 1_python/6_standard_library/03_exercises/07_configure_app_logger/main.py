@@ -15,7 +15,9 @@ from pathlib import Path
 
 
 class ListHandler(logging.Handler):
-    """Хендлер, который складывает отформатированные записи в список (для тестов)."""
+    """
+    Хендлер, который складывает отформатированные записи в список.
+    """
 
     def __init__(self, records: list[str]) -> None:
         super().__init__()
@@ -25,13 +27,17 @@ class ListHandler(logging.Handler):
         self.records.append(self.format(record))
 
 
-def configure_logger(log_file: Path, in_memory_records: list[str]) -> logging.Logger:
+def configure_logger(
+    log_file: Path, in_memory_records: list[str]
+) -> logging.Logger:
     """
     TODO:
       1. Получить logger = logging.getLogger("myapp"), выставить ему
-         setLevel(logging.DEBUG), очистить logger.handlers (logger.handlers.clear()).
-      2. Создать FileHandler(log_file) с уровнем DEBUG и Formatter("[%(levelname)s] %(message)s").
-      3. Создать ListHandler(in_memory_records) с уровнем WARNING и тем же formatter'ом.
+         setLevel(logging.DEBUG), очистить logger.handlers.clear().
+      2. Создать FileHandler(log_file) с уровнем DEBUG и
+         Formatter("[%(levelname)s] %(message)s").
+      3. Создать ListHandler(in_memory_records) с уровнем WARNING и
+         тем же formatter'ом.
       4. Добавить оба handler'а к логгеру и вернуть логгер.
     """
     raise NotImplementedError
@@ -63,7 +69,7 @@ def main() -> None:
     ], in_memory_records
     checks_passed += 1
 
-    print("Файл содержит все уровни, in-memory — только WARNING+:")
+    print("Файл содержит все уровни, in-memory: только WARNING+:")
     print(in_memory_records)
     print(f"{checks_passed}/{total_checks} проверок пройдено")
 

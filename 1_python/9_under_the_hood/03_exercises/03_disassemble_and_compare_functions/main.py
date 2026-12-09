@@ -2,12 +2,11 @@
 Задача: используя модуль dis, посчитать количество байткод-инструкций
 двух эквивалентных функций и сравнить их.
 
-Запусти: python main.py
+Запусти: python3 main.py
 """
 from __future__ import annotations
 
 import dis
-import io
 
 
 def build_string_with_plus(n: int) -> str:
@@ -24,7 +23,7 @@ def build_string_with_join(n: int) -> str:
 def count_instructions(func) -> int:
     """
     TODO: вернуть количество байткод-инструкций функции func.
-    Подсказка: dis.get_instructions(func) возвращает итератор Instruction —
+    Подсказка: dis.get_instructions(func) возвращает итератор Instruction -
     можно посчитать через len(list(dis.get_instructions(func))).
     """
     raise NotImplementedError
@@ -42,8 +41,8 @@ def main() -> None:
     assert plus_instructions > 0 and join_instructions > 0
     checks_passed += 1
 
-    # Не обязательно join всегда компактнее по числу инструкций тела функции —
-    # цель упражнения — научиться СЧИТАТЬ инструкции, а не угадать результат.
+    # Не обязательно join всегда компактнее по числу инструкций тела функции:
+    # цель упражнения - научиться считать инструкции, а не угадать результат.
     print("\nПолный листинг build_string_with_plus:")
     dis.dis(build_string_with_plus)
     print(f"{checks_passed}/{total_checks} проверок пройдено")

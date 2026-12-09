@@ -17,7 +17,9 @@ import pika
 from pika.adapters.blocking_connection import BlockingChannel
 from pika.spec import Basic, BasicProperties
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+)
 logger = logging.getLogger("ex3-consumer-b")
 
 RABBITMQ_URL = "amqp://guest:guest@localhost:5672/"
@@ -51,7 +53,9 @@ def main() -> None:
 
     # TODO: объяви exchange (topic, durable) и очередь QUEUE_NAME (durable),
     # забинди очередь к exchange с BINDING_KEY.
-    raise NotImplementedError("объяви exchange/очередь/биндинг для auth_service_queue")
+    raise NotImplementedError(
+        "объяви exchange/очередь/биндинг для auth_service_queue"
+    )
 
     channel.basic_consume(queue=QUEUE_NAME, on_message_callback=on_message)
     logger.info("ожидание сообщений в %s (Ctrl+C для выхода)", QUEUE_NAME)

@@ -39,7 +39,9 @@ async def demo_concurrent_files() -> None:
         print(f"прочитано конкурентно: {contents}")
 
 
-async def echo_server(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+async def echo_server(
+    reader: asyncio.StreamReader, writer: asyncio.StreamWriter
+) -> None:
     data = await reader.read(100)
     writer.write(data.upper())
     await writer.drain()

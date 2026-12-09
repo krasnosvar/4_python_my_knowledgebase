@@ -27,33 +27,44 @@ from pika.adapters.blocking_connection import BlockingChannel
 from pika.spec import Basic, BasicProperties
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
-from retry_with_backoff import RetryExhaustedError, retry_with_backoff  # noqa: E402
+# noqa: E402
+from retry_with_backoff import (
+    RetryExhaustedError,
+    retry_with_backoff,
+)
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+)
 logger = logging.getLogger("rabbitmq-consumer")
 
 RABBITMQ_URL = "amqp://guest:guest@localhost:5672/"
 
 MAIN_EXCHANGE = "orders_topic"
 MAIN_QUEUE = "eu_orders_queue"
-MAIN_BINDING_KEY = "orders.eu.*"  # * = ровно одно слово: eu.created, eu.shipped, ...
+# * = ровно одно слово: eu.created, eu.shipped, ...
+MAIN_BINDING_KEY = "orders.eu.*"
 
 DLX_EXCHANGE = "orders_dlx"
 DLQ_QUEUE = "eu_orders_dlq"
 
 
 def declare_topology(channel: BlockingChannel) -> None:
-    """Объявляет основную очередь + DLX/DLQ. Идемпотентно: можно вызывать сколько
+    """Объявляет основную очередь + DLX/DLQ. Идемпотентно: можно вызывать
     угодно раз, RabbitMQ не пересоздаёт уже существующие сущности с теми же
     параметрами."""
 
-    # --- Dead-letter exchange и сама DLQ, куда будут падать "мёртвые" сообщения ---
-    channel.exchange_declare(exchange=DLX_EXCHANGE, exchange_type="fanout", durable=True)
+    # --- Dead-letter exchange и DLQ, куда падают "мертвые" сообщения ---
+    channel.exchange_declare(
+        exchange=DLX_EXCHANGE, exchange_type="fanout", durable=True
+    )
     channel.queue_declare(queue=DLQ_QUEUE, durable=True)
     channel.queue_bind(queue=DLQ_QUEUE, exchange=DLX_EXCHANGE)
 
     # --- Основной exchange для бизнес-событий заказов ---
-    channel.exchange_declare(exchange=MAIN_EXCHANGE, exchange_type="topic", durable=True)
+    channel.exchange_declare(
+        exchange=MAIN_EXCHANGE, exchange_type="topic", durable=True
+    )
 
     # --- Основная очередь: подписана на срез "все EU-события" и настроена
     # так, что nack(requeue=False) уводит сообщение в DLX автоматически.
@@ -66,7 +77,9 @@ def declare_topology(channel: BlockingChannel) -> None:
             # поэтому маршрутизация тривиальна.
         },
     )
-    channel.queue_bind(queue=MAIN_QUEUE, exchange=MAIN_EXCHANGE, routing_key=MAIN_BINDING_KEY)
+    channel.queue_bind(
+        queue=MAIN_QUEUE, exchange=MAIN_EXCHANGE, routing_key=MAIN_BINDING_KEY
+    )
 
 
 @retry_with_backoff(max_attempts=3, base_delay=1.0, max_delay=5.0)
@@ -74,7 +87,9 @@ def process_order(payload: dict) -> None:
     """Имитация обработки события заказа. "Плохое" сообщение (без поля amount)
     систематически падает - на нём и демонстрируется путь в DLQ."""
     if "amount" not in payload:
-        raise ValueError(f"сообщение без обязательного поля 'amount': {payload}")
+        raise ValueError(
+            f"сообщение без обязательного поля 'amount': {payload}"
+        )
 
     logger.info(
         "обработано: order_id=%s country=%s event=%s amount=%s",
@@ -92,12 +107,15 @@ def on_message(
     body: bytes,
 ) -> None:
     payload = json.loads(body.decode("utf-8"))
-    logger.info("получено: routing_key=%s payload=%s", method.routing_key, payload)
+    logger.info(
+        "получено: routing_key=%s payload=%s",
+        method.routing_key, payload
+    )
 
     try:
         process_order(payload)
     except RetryExhaustedError as exc:
-        # Все попытки провалились - подтверждать нельзя (сообщение не обработано),
+        # Все попытки провалились - подтверждать нельзя (не обработано),
         # но и возвращать в очередь на повторную попытку бессмысленно (ошибка
         # систематическая, не временная). requeue=False + настроенный на очереди
         # x-dead-letter-exchange -> RabbitMQ сам переложит сообщение в DLQ.
@@ -122,7 +140,9 @@ def main() -> None:
     channel.basic_qos(prefetch_count=1)
     channel.basic_consume(queue=MAIN_QUEUE, on_message_callback=on_message)
 
-    logger.info("ожидание сообщений в очереди %s (Ctrl+C для выхода)", MAIN_QUEUE)
+    logger.info(
+        "ожидание сообщений в очереди %s (Ctrl+C для выхода)", MAIN_QUEUE
+    )
     try:
         channel.start_consuming()
     except KeyboardInterrupt:

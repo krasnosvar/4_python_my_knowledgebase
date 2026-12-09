@@ -28,7 +28,9 @@ def main() -> None:
     ]
     for s, expected in cases:
         result = is_balanced(s)
-        assert result == expected, f"is_balanced({s!r}) = {result}, ожидали {expected}"
+        assert result == expected, (
+            f"is_balanced({s!r}) = {result}, ожидали {expected}"
+        )
     checks_passed += 1
 
     print(f"{checks_passed}/{total_checks} проверок пройдено")

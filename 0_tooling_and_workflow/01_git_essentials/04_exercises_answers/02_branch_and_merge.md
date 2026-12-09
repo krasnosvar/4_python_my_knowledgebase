@@ -1,6 +1,7 @@
 # Решение: упражнение 2. Ветка и merge
 
-Условие: [../03_exercises/02_branch_and_merge.md](../03_exercises/02_branch_and_merge.md).
+Условие: [02_branch_and_merge.md
+](../03_exercises/02_branch_and_merge.md).
 
 ```bash
 cd ~/git-practice/ex02

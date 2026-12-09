@@ -14,16 +14,18 @@ from pathlib import Path
 def build_logger(log_file: Path) -> logging.Logger:
     logger = logging.getLogger("myapp.demo")
     logger.setLevel(logging.DEBUG)
-    logger.handlers.clear()  # чтобы повторный вызов в демо не плодил дубли handler'ов
+    # чтобы повторный вызов в демо не плодил дубли handler'ов:
+    logger.handlers.clear()
 
-    formatter = logging.Formatter("%(asctime)s [%(levelname)s] %(name)s: %(message)s")
+    fmt = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+    formatter = logging.Formatter(fmt)
 
     console_handler = logging.StreamHandler(sys.stdout)
-    console_handler.setLevel(logging.INFO)   # в консоль — только INFO и выше
+    console_handler.setLevel(logging.INFO)  # в консоль: только INFO и выше
     console_handler.setFormatter(formatter)
 
     file_handler = logging.FileHandler(log_file)
-    file_handler.setLevel(logging.DEBUG)      # в файл — вообще всё, включая DEBUG
+    file_handler.setLevel(logging.DEBUG)  # в файл: всё, включая DEBUG
     file_handler.setFormatter(formatter)
 
     logger.addHandler(console_handler)

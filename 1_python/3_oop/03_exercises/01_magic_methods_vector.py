@@ -7,17 +7,17 @@ class Vector:
         self.x = x
         self.y = y
 
-    # TODO: реализуйте __add__ — сложение двух векторов покомпонентно,
+    # TODO: реализуйте __add__ - сложение двух векторов покомпонентно,
     # результат должен быть новым объектом Vector.
     def __add__(self, other: "Vector") -> "Vector":
         raise NotImplementedError
 
-    # TODO: реализуйте __mul__ — умножение вектора на число (скаляр),
+    # TODO: реализуйте __mul__ - умножение вектора на число (скаляр),
     # other здесь всегда float/int.
     def __mul__(self, scalar: float) -> "Vector":
         raise NotImplementedError
 
-    # TODO: реализуйте __eq__ — два вектора равны, если равны их x и y.
+    # TODO: реализуйте __eq__ - два вектора равны, если равны их x и y.
     def __eq__(self, other: object) -> bool:
         raise NotImplementedError
 

@@ -8,7 +8,9 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 
-def fibonacci(max_terms: int | None = None, max_value: int | None = None) -> Iterator[int]:
+def fibonacci(
+    max_terms: int | None = None, max_value: int | None = None
+) -> Iterator[int]:
     """Генерирует последовательность Фибоначчи (0, 1, 1, 2, 3, 5, 8, ...).
 
     Если задан max_terms - останавливается после этого количества членов.
@@ -19,7 +21,8 @@ def fibonacci(max_terms: int | None = None, max_value: int | None = None) -> Ite
     # Подсказка: держите пару (a, b) и на каждом шаге проверяйте условия
     # остановки перед yield.
     raise NotImplementedError
-    yield  # pragma: no cover - чтобы функция оставалась генератором до реализации
+    # pragma: no cover
+    yield  # чтобы функция оставалась генератором до реализации
 
 
 def main() -> None:

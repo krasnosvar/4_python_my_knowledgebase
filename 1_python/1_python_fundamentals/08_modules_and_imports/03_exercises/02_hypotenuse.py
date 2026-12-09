@@ -9,7 +9,9 @@ TODO: реализуйте hypotenuse так, чтобы она возвраща
 
 
 def hypotenuse(a: float, b: float) -> float:
-    raise NotImplementedError("from math import sqrt; верните sqrt(a ** 2 + b ** 2)")
+    raise NotImplementedError(
+        "from math import sqrt; верните sqrt(a ** 2 + b ** 2)"
+    )
 
 
 def _self_check() -> None:

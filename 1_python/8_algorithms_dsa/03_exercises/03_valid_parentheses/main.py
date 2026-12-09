@@ -9,10 +9,10 @@ from __future__ import annotations
 
 def is_balanced(s: str) -> bool:
     """
-    TODO: использовать стек (list). Для открывающей скобки — push.
-    Для закрывающей — если стек пуст или верхний элемент не соответствует
-    закрывающей скобке (используй словарь соответствий) — вернуть False.
-    В конце — вернуть True, только если стек полностью опустел.
+    TODO: использовать стек (list). Для открывающей скобки: push.
+    Для закрывающей: если стек пуст или верхний элемент не соответствует
+    закрывающей скобке (используй словарь соответствий), вернуть False.
+    В конце вернуть True, только если стек полностью опустел.
     """
     raise NotImplementedError
 
@@ -31,7 +31,9 @@ def main() -> None:
     ]
     for s, expected in cases:
         result = is_balanced(s)
-        assert result == expected, f"is_balanced({s!r}) = {result}, ожидали {expected}"
+        assert result == expected, (
+            f"is_balanced({s!r}) = {result}, ожидали {expected}"
+        )
     checks_passed += 1
 
     print(f"{checks_passed}/{total_checks} проверок пройдено")

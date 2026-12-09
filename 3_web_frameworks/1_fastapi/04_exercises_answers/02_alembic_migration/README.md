@@ -20,7 +20,9 @@ alembic upgrade 0001
 python3 -c "
 import sqlite3
 con = sqlite3.connect('app.db')
-con.execute(\"INSERT INTO items (name, description, price, created_at) VALUES ('Old item', NULL, 1.0, '2026-01-01 00:00:00')\")
+sql = ('INSERT INTO items (name, description, price, created_at) '\
+       'VALUES ("Old item", NULL, 1.0, "2026-01-01 00:00:00")')
+con.execute(sql)
 con.commit()
 "
 
@@ -38,7 +40,7 @@ print(con.execute('SELECT id, name, in_stock FROM items').fetchall())
 "
 ```
 
-Ожидается, что у ранее созданной строки `in_stock` окажется `1` (True) — то
+Ожидается, что у ранее созданной строки `in_stock` окажется `1` (True) - то
 есть `server_default` действительно применился к уже существующим данным, а
 не только к новым. Проверь также `alembic downgrade -1`, а затем `alembic
-upgrade head` ещё раз — обе миграции должны быть обратимы.
+upgrade head` ещё раз - обе миграции должны быть обратимы.

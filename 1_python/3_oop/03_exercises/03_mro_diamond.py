@@ -20,7 +20,7 @@ class Right(Base):
         raise NotImplementedError
 
 
-# TODO: объявите Child(Left, Right) без собственного greet() —
+# TODO: объявите Child(Left, Right) без собственного greet() -
 # он должен унаследовать поведение по MRO.
 class Child:
     pass
@@ -31,8 +31,14 @@ def main() -> None:
     actual_mro = [cls.__name__ for cls in Child.__mro__]
 
     checks = [
-        (actual_mro == expected_mro, f"MRO должен быть {expected_mro}, получено {actual_mro}"),
-        (Child().greet() == "Left -> Right -> Base", "Child().greet() проходит через Left и Right один раз"),
+        (
+            actual_mro == expected_mro,
+            f"MRO должен быть {expected_mro}, получено {actual_mro}",
+        ),
+        (
+            Child().greet() == "Left -> Right -> Base",
+            "Child().greet() проходит через Left и Right один раз",
+        ),
     ]
 
     checks_passed = 0

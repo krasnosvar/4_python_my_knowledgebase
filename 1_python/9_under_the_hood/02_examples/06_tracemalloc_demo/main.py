@@ -37,7 +37,8 @@ def demo_compare_snapshots() -> None:
 
     leaky_cache: list[str] = []
     for _ in range(3):
-        leaky_cache.extend(allocate_strings(10_000))  # "утечка", растущая с каждым вызовом
+        # Намеренная "утечка", растущая с каждым вызовом
+        leaky_cache.extend(allocate_strings(10_000))
 
     snapshot2 = tracemalloc.take_snapshot()
     diff = snapshot2.compare_to(snapshot1, "lineno")

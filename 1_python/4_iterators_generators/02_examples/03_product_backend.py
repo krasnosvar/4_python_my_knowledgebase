@@ -15,7 +15,9 @@ class Product:
     name: str
 
 
-FAKE_DATABASE: list[Product] = [Product(id=i, name=f"item-{i}") for i in range(1, 24)]
+FAKE_DATABASE: list[Product] = [
+    Product(id=i, name=f"item-{i}") for i in range(1, 24)
+]
 
 
 class PagedApiIterator:
@@ -65,7 +67,9 @@ def build_catalog() -> Category:
                 name="Компьютеры",
                 products=[Product(2, "Ноутбук"), Product(3, "Монитор")],
                 subcategories=[
-                    Category(name="Периферия", products=[Product(4, "Клавиатура")]),
+                    Category(
+                        name="Периферия", products=[Product(4, "Клавиатура")]
+                    ),
                 ],
             ),
             Category(name="Телефоны", products=[Product(5, "Смартфон")]),
@@ -76,7 +80,8 @@ def build_catalog() -> Category:
 def main() -> None:
     print("Пагинация через собственный класс-итератор:")
     for product in PagedApiIterator(page_size=10):
-        pass  # цикл выше уже напечатал сетевые вызовы; здесь просто проходим все страницы
+        # цикл выше уже напечатал сетевые вызовы; проходим все страницы:
+        pass
     print(f"  всего получено товаров: {len(FAKE_DATABASE)}")
 
     print("\nРазворачивание вложенного каталога через yield from:")

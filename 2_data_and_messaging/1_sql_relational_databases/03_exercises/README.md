@@ -6,7 +6,8 @@
 ```bash
 cd ../02_examples
 docker compose up -d
-docker compose exec -T postgres psql -U kb_user -d kb_shop -v ON_ERROR_STOP=1 < schema.sql
+docker compose exec -T postgres \
+  psql -U kb_user -d kb_shop -v ON_ERROR_STOP=1 < schema.sql
 ```
 
 Задания идут от простого к сложному. Решения (полные, рабочие) лежат в
@@ -19,7 +20,7 @@ boilerplate вместо сути темы.
 
 ---
 
-## Задания 01–03. Индексы и EXPLAIN ANALYZE (SQL)
+## Задания 01-03. Индексы и EXPLAIN ANALYZE (SQL)
 
 Три отдельных задания, каждое в своём файле. Выполняйте команды из файла
 по очереди в `psql` (или любом SQL-клиенте), подключившись к базе `kb_shop`.
@@ -51,7 +52,7 @@ TODO в файле: выполнить `EXPLAIN ANALYZE` для запроса �
 - изменится ли (и как) картина, если добавить `CREATE INDEX` на
   `order_date` -- проверить эмпирически, а не только предположить.
 
-### 03. Найти и исправить запрос с полным сканированием из-за функции над столбцом
+### 03. Найти и исправить Seq Scan из-за функции над столбцом
 
 Файл: `03_fix_full_scan.sql`
 

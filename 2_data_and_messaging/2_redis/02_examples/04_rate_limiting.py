@@ -1,8 +1,8 @@
 """
 Два способа ограничения частоты запросов (rate limiting) в Redis:
 
-1. fixed_window_allow  — INCR + EXPIRE, дёшево, но с изъяном на границе окна.
-2. sliding_window_allow — sorted set с timestamp'ами, точнее, но дороже.
+1. fixed_window_allow  - INCR + EXPIRE, дёшево, но с изъяном на границе окна.
+2. sliding_window_allow - sorted set с timestamp'ами, точнее, но дороже.
 
 В конце main() воспроизводится ровно тот сценарий "всплеска на границе
 окна", который описан в теории: два всплеска запросов, посланных вплотную
@@ -28,10 +28,12 @@ def get_client() -> redis.Redis:
     return redis.Redis(host="localhost", port=6379, db=0, decode_responses=True)
 
 
-def fixed_window_allow(r: redis.Redis, identity: str, limit: int, window_seconds: int) -> bool:
+def fixed_window_allow(
+    r: redis.Redis, identity: str, limit: int, window_seconds: int
+) -> bool:
     """Fixed window counter: считаем запросы в текущем "календарном" окне
     (например, текущие N секунд от начала эпохи, поделенные на размер окна).
-    Дёшево (одна INCR), но окно жёстко сбрасывается, а не "едет" во времени —
+    Дёшево (одна INCR), но окно жёстко сбрасывается, а не "едет" во времени -
     отсюда возможность двойного всплеска на стыке двух окон."""
     window_id = int(time.time() // window_seconds)
     key = f"ratelimit:fixed:{identity}:{window_id}"
@@ -45,8 +47,10 @@ def fixed_window_allow(r: redis.Redis, identity: str, limit: int, window_seconds
     return count <= limit
 
 
-def sliding_window_allow(r: redis.Redis, identity: str, limit: int, window_seconds: int) -> bool:
-    """Sliding window через sorted set: каждый запрос — элемент со
+def sliding_window_allow(
+    r: redis.Redis, identity: str, limit: int, window_seconds: int
+) -> bool:
+    """Sliding window через sorted set: каждый запрос - элемент со
     score = его timestamp. Окно всегда "последние window_seconds секунд от
     текущего момента", а не привязано к границам календарного окна."""
     key = f"ratelimit:sliding:{identity}"
@@ -67,9 +71,11 @@ def sliding_window_allow(r: redis.Redis, identity: str, limit: int, window_secon
     return True
 
 
-def wait_until_shortly_before_window_boundary(window_seconds: int, buffer: float = 0.05) -> None:
+def wait_until_shortly_before_window_boundary(
+    window_seconds: int, buffer: float = 0.05
+) -> None:
     """Ждёт до момента, отстоящего от следующей границы fixed-window окна
-    на `buffer` секунд — чтобы следующий всплеск запросов гарантированно
+    на `buffer` секунд - чтобы следующий всплеск запросов гарантированно
     попал вплотную к границе."""
     now = time.time()
     remainder = now % window_seconds
@@ -81,18 +87,28 @@ def wait_until_shortly_before_window_boundary(window_seconds: int, buffer: float
 def demo_boundary_burst(r: redis.Redis) -> None:
     window_seconds = 2
     limit = 5
-    run_id = uuid.uuid4().hex[:6]  # чтобы повторные запуски скрипта не мешали друг другу
+    # чтобы повторные запуски скрипта не мешали друг другу:
+    run_id = uuid.uuid4().hex[:6]
     fixed_identity = f"demo-fixed-{run_id}"
     sliding_identity = f"demo-sliding-{run_id}"
 
-    print(f"=== Всплеск на границе окна (limit={limit}, window={window_seconds}с) ===\n")
+    print(
+        f"=== Всплеск на границе окна "
+        f"(limit={limit}, window={window_seconds}с) ===\n"
+    )
 
     print("Ждём момент вплотную к границе fixed-window окна...")
     wait_until_shortly_before_window_boundary(window_seconds)
 
     print(f"\n-- Burst 1: {limit} запросов вплотную ДО границы окна --")
-    fixed_results_1 = [fixed_window_allow(r, fixed_identity, limit, window_seconds) for _ in range(limit)]
-    sliding_results_1 = [sliding_window_allow(r, sliding_identity, limit, window_seconds) for _ in range(limit)]
+    fixed_results_1 = [
+        fixed_window_allow(r, fixed_identity, limit, window_seconds)
+        for _ in range(limit)
+    ]
+    sliding_results_1 = [
+        sliding_window_allow(r, sliding_identity, limit, window_seconds)
+        for _ in range(limit)
+    ]
     print("fixed_window_allow  ->", fixed_results_1)
     print("sliding_window_allow ->", sliding_results_1)
 
@@ -100,19 +116,30 @@ def demo_boundary_burst(r: redis.Redis) -> None:
     time.sleep(0.15)
 
     print(f"\n-- Burst 2: ещё {limit} запросов сразу ПОСЛЕ границы окна --")
-    fixed_results_2 = [fixed_window_allow(r, fixed_identity, limit, window_seconds) for _ in range(limit)]
-    sliding_results_2 = [sliding_window_allow(r, sliding_identity, limit, window_seconds) for _ in range(limit)]
+    fixed_results_2 = [
+        fixed_window_allow(r, fixed_identity, limit, window_seconds)
+        for _ in range(limit)
+    ]
+    sliding_results_2 = [
+        sliding_window_allow(r, sliding_identity, limit, window_seconds)
+        for _ in range(limit)
+    ]
     print("fixed_window_allow  ->", fixed_results_2)
     print("sliding_window_allow ->", sliding_results_2)
 
     total_allowed_fixed = sum(fixed_results_1) + sum(fixed_results_2)
     total_allowed_sliding = sum(sliding_results_1) + sum(sliding_results_2)
 
-    print(f"\nИтого за ~0.2 секунды реального времени (лимит = {limit} на {window_seconds}с):")
-    print(f"  fixed window разрешил:   {total_allowed_fixed} запросов "
-          f"{'(изъян: почти 2x лимита!)' if total_allowed_fixed > limit else ''}")
-    print(f"  sliding window разрешил: {total_allowed_sliding} запросов "
-          f"{'(корректно ограничил, несмотря на границу)' if total_allowed_sliding <= limit else ''}")
+    print(
+        f"\nИтого за ~0.2 секунды реального времени "
+        f"(лимит = {limit} на {window_seconds}с):"
+    )
+    fixed_note = "(изъян: 2x лимита!)" if total_allowed_fixed > limit else ""
+    sliding_note = (
+        "(корректно ограничил)" if total_allowed_sliding <= limit else ""
+    )
+    print(f"  fixed window разрешил:   {total_allowed_fixed} {fixed_note}")
+    print(f"  sliding window разрешил: {total_allowed_sliding} {sliding_note}")
 
 
 def main() -> None:

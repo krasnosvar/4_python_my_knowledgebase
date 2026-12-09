@@ -16,7 +16,9 @@ async def download(file_id: int, sem: asyncio.Semaphore, active: dict) -> str:
 async def download_all(file_ids: list[int], max_concurrent: int) -> list[str]:
     sem = asyncio.Semaphore(max_concurrent)
     active = {"count": 0, "max": 0}
-    results = await asyncio.gather(*(download(fid, sem, active) for fid in file_ids))
+    results = await asyncio.gather(
+        *(download(fid, sem, active) for fid in file_ids)
+    )
     assert active["max"] <= max_concurrent
     return list(results)
 

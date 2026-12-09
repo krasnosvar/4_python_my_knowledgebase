@@ -8,7 +8,9 @@ TODO: реализуйте check_age так, чтобы она:
 
 
 def check_age(age: int) -> int:
-    raise NotImplementedError("Проверьте границы и используйте raise ValueError(...)")
+    raise NotImplementedError(
+        "Проверьте границы и используйте raise ValueError(...)"
+    )
 
 
 def _self_check() -> None:

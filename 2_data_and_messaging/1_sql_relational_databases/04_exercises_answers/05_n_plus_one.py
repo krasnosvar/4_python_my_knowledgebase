@@ -66,7 +66,9 @@ class QueryCounter:
     def __init__(self) -> None:
         self.count = 0
 
-    def __call__(self, conn, cursor, statement, parameters, context, executemany) -> None:
+    def __call__(
+        self, conn, cursor, statement, parameters, context, executemany
+    ) -> None:
         self.count += 1
 
 
@@ -90,11 +92,16 @@ def load_authors_with_books(session: Session) -> List[Tuple[str, List[str]]]:
     return result
 
 
-def load_authors_with_books_fixed(session: Session) -> List[Tuple[str, List[str]]]:
+def load_authors_with_books_fixed(
+    session: Session,
+) -> List[Tuple[str, List[str]]]:
     """Исправление: selectinload -- ровно 2 запроса вместо 1+N."""
     stmt = select(Author).options(selectinload(Author.books))
     authors = session.scalars(stmt).all()
-    return [(author.name, [book.title for book in author.books]) for author in authors]
+    return [
+        (author.name, [book.title for book in author.books])
+        for author in authors
+    ]
 
 
 if __name__ == "__main__":
@@ -104,13 +111,19 @@ if __name__ == "__main__":
     with count_queries(engine) as counter, Session(engine) as session:
         data = load_authors_with_books(session)
         print(f"Авторов: {len(data)}, запросов к БД: {counter.count}")
-        assert counter.count > len(data), "Ожидался N+1: запросов должно быть больше, чем авторов"
+        assert counter.count > len(data), (
+            "Ожидался N+1: запросов должно быть больше, чем авторов"
+        )
 
     print("\n=== После исправления ===")
     with count_queries(engine) as counter, Session(engine) as session:
         data_fixed = load_authors_with_books_fixed(session)
         print(f"Авторов: {len(data_fixed)}, запросов к БД: {counter.count}")
-        assert counter.count <= 2, f"Ожидалось не более 2 запросов, получили {counter.count}"
+        assert counter.count <= 2, (
+            f"Ожидалось не более 2 запросов, получили {counter.count}"
+        )
 
-    assert sorted(data) == sorted(data_fixed), "Результат должен совпадать с исходной версией"
+    assert sorted(data) == sorted(data_fixed), (
+        "Результат должен совпадать с исходной версией"
+    )
     print("\nOK: результат совпадает, количество запросов заметно меньше")

@@ -29,10 +29,16 @@ def run_explain(conn: psycopg.Connection, label: str) -> str:
     print(f"\n=== {label} ===")
     print(plan_text)
 
-    if "Index Only Scan" in plan_text or "Index Scan" in plan_text or "Bitmap Heap Scan" in plan_text:
+    if (
+        "Index Only Scan" in plan_text
+        or "Index Scan" in plan_text
+        or "Bitmap Heap Scan" in plan_text
+    ):
         print(">> Использован индекс")
     elif "Seq Scan" in plan_text:
-        print(">> Индекс НЕ используется -- полное сканирование таблицы (Seq Scan)")
+        print(
+        ">> Индекс НЕ используется - полное сканирование таблицы (Seq Scan)"
+    )
     return plan_text
 
 

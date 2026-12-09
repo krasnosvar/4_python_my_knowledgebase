@@ -11,7 +11,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 
 def blocking_sync_call(name: str) -> str:
-    """Синхронная блокирующая функция без async-версии (например, легаси-либа)."""
+    """Синхронная блокирующая функция без async-версии."""
     time.sleep(0.3)
     return f"{name}-done"
 
@@ -21,23 +21,26 @@ def cpu_heavy(n: int) -> int:
 
 
 async def demo_default_thread_executor() -> None:
-    print("--- run_in_executor(None, ...) — дефолтный thread pool ---")
+    print("--- run_in_executor(None, ...): дефолтный thread pool ---")
     loop = asyncio.get_running_loop()
 
     start = time.perf_counter()
-    results = await asyncio.gather(
-        *(loop.run_in_executor(None, blocking_sync_call, f"job-{i}") for i in range(4))
+    calls = (
+        loop.run_in_executor(None, blocking_sync_call, f"job-{i}")
+        for i in range(4)
     )
+    results = await asyncio.gather(*calls)
     print(results)
-    print(f"время: {time.perf_counter() - start:.2f}s (конкурентно, а не 4 x 0.3s)\n")
+    elapsed = time.perf_counter() - start
+    print(f"время: {elapsed:.2f}s (конкурентно, а не 4 x 0.3s)\n")
 
 
 async def demo_process_executor() -> None:
-    print("--- run_in_executor с ProcessPoolExecutor — CPU-bound внутри event loop ---")
+    print("--- run_in_executor с ProcessPoolExecutor: CPU в event loop ---")
     loop = asyncio.get_running_loop()
 
     async def ping_event_loop() -> None:
-        """Показывает, что event loop не заблокирован во время CPU-задачи в процессе."""
+        """Показывает, что event loop не заблокирован во время CPU-задачи."""
         for i in range(5):
             await asyncio.sleep(0.05)
             print(f"event loop жив, тик {i}")

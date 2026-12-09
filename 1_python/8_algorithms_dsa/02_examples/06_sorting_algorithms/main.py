@@ -63,7 +63,7 @@ def main() -> None:
 
     print(f"\nsorted() (Timsort, встроенная, на C): {builtin_time:.5f}s")
     print(f"merge_sort (чистый Python):            {merge_time:.5f}s")
-    print("встроенная сортировка быстрее — используйте её в реальном коде")
+    print("встроенная сортировка быстрее: используйте её в реальном коде")
 
 
 if __name__ == "__main__":

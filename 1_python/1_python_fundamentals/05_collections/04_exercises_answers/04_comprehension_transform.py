@@ -19,7 +19,7 @@ def _self_check() -> None:
 
     assert isinstance(indexed, dict), "Результат должен быть словарём"
     checks_passed += 1
-    print("PASS: результат — словарь")
+    print("PASS: результат - словарь")
 
     assert len(indexed) == 3, (
         f"Ожидалось 3 записи, получено {len(indexed)}"
@@ -37,7 +37,7 @@ def _self_check() -> None:
         "Значение в словаре должно быть той же записью (той же ссылкой)"
     )
     checks_passed += 1
-    print("PASS: значения в словаре — те же объекты, что и в исходном списке")
+    print("PASS: значения в словаре - те же объекты, что и в исходном списке")
 
     print(f"\n{checks_passed}/{total_checks} проверок пройдено")
 

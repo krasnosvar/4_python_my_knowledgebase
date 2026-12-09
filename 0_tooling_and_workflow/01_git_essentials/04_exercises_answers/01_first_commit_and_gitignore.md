@@ -1,6 +1,7 @@
 # Решение: упражнение 1. Первый коммит и .gitignore
 
-Условие: [../03_exercises/01_first_commit_and_gitignore.md](../03_exercises/01_first_commit_and_gitignore.md).
+Условие: [01_first_commit_and_gitignore.md
+](../03_exercises/01_first_commit_and_gitignore.md).
 
 ```bash
 cd ~/git-practice/ex01
@@ -46,9 +47,9 @@ git commit -m "chore: initial project setup"
 
 `.gitignore` создан **до** первого коммита, поэтому мусорные файлы ни разу
 не попали под отслеживание. Если бы их уже закоммитили раньше,
-`.gitignore` не помог бы — пришлось бы убрать их из индекса через
+`.gitignore` не помог бы: пришлось бы убрать их из индекса через
 `git rm --cached` (см. теорию).
 
-`git add .` здесь тоже сработал бы — `.gitignore` отфильтровал бы мусор.
-Но явное перечисление файлов — хорошая привычка: в коммит не попадёт
+`git add .` здесь тоже сработал бы: `.gitignore` отфильтровал бы мусор.
+Но явное перечисление файлов - хорошая привычка: в коммит не попадёт
 ничего случайного.

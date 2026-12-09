@@ -2,7 +2,7 @@
 Задача: используя tracemalloc, сравнить два снапшота "до" и "после"
 работы функции-утечки и найти строку кода с наибольшим приростом памяти.
 
-Запусти: python main.py
+Запусти: python3 main.py
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ _leaky_cache: list[str] = []
 
 
 def leaky_operation(n: int) -> None:
-    """Намеренная "утечка": добавляет в глобальный список и никогда не чистит."""
+    """Намеренная утечка: добавляет в глобальный список и не чистит."""
     for i in range(n):
         _leaky_cache.append(f"leaked-item-{i}")
 
@@ -26,7 +26,7 @@ def find_leak_line() -> str:
       3. Вызвать leaky_operation(10_000)
       4. snapshot2 = tracemalloc.take_snapshot()
       5. diff = snapshot2.compare_to(snapshot1, "lineno")
-      6. Вернуть str(diff[0]) — самую "тяжёлую" по приросту строку.
+      6. Вернуть str(diff[0]) - самую тяжёлую по приросту строку.
       7. tracemalloc.stop()
     """
     raise NotImplementedError

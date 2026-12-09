@@ -55,7 +55,7 @@ for key, value in config.items():
 registry: dict[tuple[str, int], str] = {}
 registry[("server-1", 8080)] = "primary"
 registry[("server-2", 8081)] = "replica"
-print("\nРеестр серверов (ключ — кортеж (host, port)):")
+print("\nРеестр серверов (ключ - кортеж (host, port)):")
 for key, role in registry.items():
     print(f"  {key} -> {role}")
 

@@ -34,7 +34,7 @@ class ItemUpdate(BaseModel):
 
 
 class ItemMeta(BaseModel):
-    """Вложенная схема (nested model) — попадает в ответ как под-объект."""
+    """Вложенная схема (nested model) - попадает в ответ как под-объект."""
 
     created_at: datetime
     currency: str = "RUB"

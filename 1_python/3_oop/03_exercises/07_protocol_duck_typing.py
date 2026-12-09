@@ -1,6 +1,7 @@
 """Задача: определите typing.Protocol с методом render() -> str, и напишите
 функцию, принимающую любой объект, структурно совместимый с этим протоколом.
-Два класса ниже НЕ должны наследоваться ни от чего — только совпадать по форме."""
+Два класса ниже НЕ должны наследоваться ни от чего -
+только совпадать по форме."""
 
 from typing import Protocol
 
@@ -35,12 +36,25 @@ def main() -> None:
     items: list[Renderable] = [HtmlButton("OK"), PlainTextLine("пункт списка")]
     rendered = render_all(items)
 
-    no_shared_base = HtmlButton.__mro__[1] is object and PlainTextLine.__mro__[1] is object
+    no_shared_base = (
+        HtmlButton.__mro__[1] is object and PlainTextLine.__mro__[1] is object
+    )
 
     checks = [
-        (rendered == ["<button>OK</button>", "- пункт списка"], "render_all вызывает render() у обоих объектов"),
-        (no_shared_base, "HtmlButton и PlainTextLine не связаны наследованием, только формой"),
-        (hasattr(Renderable, "__protocol_attrs__") or hasattr(Renderable, "_is_protocol"), "Renderable объявлен как Protocol"),
+        (
+            rendered == ["<button>OK</button>", "- пункт списка"],
+            "render_all вызывает render() у обоих объектов",
+        ),
+        (
+            no_shared_base,
+            "HtmlButton и PlainTextLine не связаны"
+            " наследованием, только формой",
+        ),
+        (
+            hasattr(Renderable, "__protocol_attrs__")
+            or hasattr(Renderable, "_is_protocol"),
+            "Renderable объявлен как Protocol",
+        ),
     ]
 
     checks_passed = 0

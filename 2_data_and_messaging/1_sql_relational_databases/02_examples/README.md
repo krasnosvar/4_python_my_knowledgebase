@@ -39,7 +39,8 @@ pip install -r requirements.txt
    же, это может занять несколько секунд):
 
 ```bash
-docker compose exec -T postgres psql -U kb_user -d kb_shop -v ON_ERROR_STOP=1 < schema.sql
+docker compose exec -T postgres \
+  psql -U kb_user -d kb_shop -v ON_ERROR_STOP=1 < schema.sql
 ```
 
 Либо через `psql` с хоста, если он установлен локально и порт 5432 свободен:

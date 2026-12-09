@@ -7,7 +7,7 @@ TODO: реализуйте dispatch_command(command), используя match/c
   - {"action": "reset"}                    -> "Состояние сброшено"
   - {"action": "set", "key": k, "value": v} -> f"{k} = {v}"
   - список с хотя бы одним элементом
-    [first, *rest]                         -> f"Первый: {first}, ещё {len(rest)} элементов"
+    [first, *rest]         -> f"Первый: {first}, ещё {len(rest)} элементов"
   - всё остальное                          -> "Неизвестная команда"
 """
 

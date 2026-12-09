@@ -20,7 +20,9 @@ class SlidingWindowRateLimiter:
     """Ограничивает `limit` запросов за скользящее окно `window_seconds`
     секунд на один client_id, используя sorted set (score = timestamp)."""
 
-    def __init__(self, r: redis.Redis, limit: int, window_seconds: float) -> None:
+    def __init__(
+        self, r: redis.Redis, limit: int, window_seconds: float
+    ) -> None:
         self._r = r
         self._limit = limit
         self._window_seconds = window_seconds
@@ -37,15 +39,17 @@ class SlidingWindowRateLimiter:
              (ZREMRANGEBYSCORE).
           3. Добавить текущий запрос в sorted set (ZADD), member должен
              быть уникальным на каждый вызов (иначе разные запросы в один
-             и тот же момент времени "схлопнутся" в один элемент) —
+             и тот же момент времени "схлопнутся" в один элемент) -
              используйте, например, f"{now}:{uuid.uuid4().hex}".
           4. Посчитать количество элементов в окне (ZCARD).
-          5. Если count > self._limit — откатить добавленный элемент
+          5. Если count > self._limit - откатить добавленный элемент
              (ZREM) и вернуть False. Иначе вернуть True.
           6. Не забыть выставить EXPIRE на ключ, чтобы неактивные клиенты
              не оставляли ключи в Redis навсегда.
         """
-        raise NotImplementedError("TODO: реализовать SlidingWindowRateLimiter.allow")
+        raise NotImplementedError(
+            "TODO: реализовать SlidingWindowRateLimiter.allow"
+        )
 
 
 def main() -> None:
@@ -56,7 +60,9 @@ def main() -> None:
     window_seconds = 5
     client_id = f"test-client-{uuid.uuid4().hex[:6]}"
 
-    limiter = SlidingWindowRateLimiter(r, limit=limit, window_seconds=window_seconds)
+    limiter = SlidingWindowRateLimiter(
+        r, limit=limit, window_seconds=window_seconds
+    )
 
     results = [limiter.allow(client_id) for _ in range(limit + 1)]
     print(f"Результаты {limit + 1} запросов подряд (limit={limit}): {results}")
@@ -68,7 +74,10 @@ def main() -> None:
         f"Запрос номер {limit + 1} (N+1-й) должен быть заблокирован"
     )
 
-    print(f"\nOK: первые {limit} запроса разрешены, {limit + 1}-й корректно заблокирован.")
+    print(
+        f"\nOK: первые {limit} запроса разрешены, "
+        f"{limit + 1}-й корректно заблокирован."
+    )
 
 
 if __name__ == "__main__":

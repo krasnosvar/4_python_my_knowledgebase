@@ -30,7 +30,9 @@ import logging
 
 from aiokafka import AIOKafkaConsumer
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+)
 logger = logging.getLogger("ex2-consumer")
 
 BOOTSTRAP_SERVERS = "localhost:9092"
@@ -41,7 +43,9 @@ GROUP_ID = "ex2-manual-commit-group"
 def process_message(payload: dict) -> None:
     """Не менять: сообщение number == 5 имитирует временный сбой обработки."""
     if payload["number"] == 5:
-        raise RuntimeError("временная ошибка обработки (например, БД недоступна)")
+        raise RuntimeError(
+            "временная ошибка обработки (например, БД недоступна)"
+        )
     logger.info("обработано сообщение number=%s", payload["number"])
 
 
@@ -73,7 +77,9 @@ async def consume_with_manual_commit() -> None:
                 # с сообщением number=5 при auto-commit по таймеру, если бы
                 # consumer упал сразу после авто-коммита, но до успешной
                 # обработки этого сообщения.
-                raise NotImplementedError("обработай ошибку и останови consumer")
+                raise NotImplementedError(
+                    "обработай ошибку и останови consumer"
+                )
 
             # TODO: закоммить offset ТОЛЬКО здесь - после успешной обработки.
             raise NotImplementedError("закоммить offset после успеха")

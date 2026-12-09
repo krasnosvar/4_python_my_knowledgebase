@@ -15,7 +15,9 @@ def main() -> None:
     total_checks = 3
     chars = list("hello")
     reverse_in_place(chars)
-    assert chars == list("olleh"), f"ожидали ['o','l','l','e','h'], получили {chars}"
+    assert chars == list("olleh"), (
+        f"ожидали ['o','l','l','e','h'], получили {chars}"
+    )
     checks_passed += 1
 
     chars2 = list("a")

@@ -1,4 +1,6 @@
-"""Ручная мемоизация через замыкание, логирующий декоратор и compose-пайплайн."""
+"""Ручная мемоизация через замыкание, логирующий декоратор
+и compose-пайплайн.
+"""
 
 from __future__ import annotations
 
@@ -7,7 +9,9 @@ from functools import reduce, wraps
 
 
 def memoize(func):
-    """Мемоизация вручную через замыкание, без functools.lru_cache — чтобы показать механизм."""
+    """Мемоизация вручную через замыкание, без functools.lru_cache:
+    демонстрирует внутренний механизм.
+    """
     cache: dict[tuple, object] = {}
 
     @wraps(func)
@@ -61,7 +65,12 @@ if __name__ == "__main__":
 
     print("\n--- логирующий декоратор ---")
     normalize_price(19.999, currency="EUR")
-    print("Метаданные сохранены:", normalize_price.__name__, "-", normalize_price.__doc__)
+    print(
+        "Метаданные сохранены:",
+        normalize_price.__name__,
+        "-",
+        normalize_price.__doc__,
+    )
 
     print("\n--- compose пайплайн ---")
     pipeline = compose(str.upper, str.strip, lambda s: s.replace("_", " "))

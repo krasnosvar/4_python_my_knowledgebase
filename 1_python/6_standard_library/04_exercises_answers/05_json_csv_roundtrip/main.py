@@ -45,7 +45,9 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         result = csv_json_roundtrip(USERS, Path(tmp))
 
-    assert result == USERS, f"данные должны совпасть после round-trip, получили {result}"
+    assert result == USERS, (
+        f"данные должны совпасть после round-trip, получили {result}"
+    )
     checks_passed += 1
     print("Round-trip успешен:", result)
     print(f"{checks_passed}/{total_checks} проверок пройдено")

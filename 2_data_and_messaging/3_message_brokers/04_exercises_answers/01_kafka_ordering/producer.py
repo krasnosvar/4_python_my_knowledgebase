@@ -1,4 +1,4 @@
-"""Упражнение 1 (Kafka) - решение: партиционирование по ключу и порядок сообщений.
+"""Упражнение 1 (Kafka) - решение: партиционирование и порядок.
 
 Ключевая идея решения: используя user_id как ключ сообщения, мы отдаём
 Kafka выбор партиции через hash(key) % num_partitions. Это гарантирует, что
@@ -17,7 +17,9 @@ from aiokafka import AIOKafkaProducer
 from aiokafka.admin import AIOKafkaAdminClient, NewTopic
 from aiokafka.errors import TopicAlreadyExistsError
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+)
 logger = logging.getLogger("ex1-producer")
 
 BOOTSTRAP_SERVERS = "localhost:9092"
@@ -32,10 +34,14 @@ async def ensure_topic_exists() -> None:
     admin = AIOKafkaAdminClient(bootstrap_servers=BOOTSTRAP_SERVERS)
     await admin.start()
     try:
-        topic = NewTopic(name=TOPIC, num_partitions=NUM_PARTITIONS, replication_factor=1)
+        topic = NewTopic(
+            name=TOPIC, num_partitions=NUM_PARTITIONS, replication_factor=1
+        )
         try:
             await admin.create_topics([topic])
-            logger.info("topic '%s' создан с %d партициями", TOPIC, NUM_PARTITIONS)
+            logger.info(
+                "topic '%s' создан с %d партициями", TOPIC, NUM_PARTITIONS
+            )
         except TopicAlreadyExistsError:
             logger.info("topic '%s' уже существует, пропускаем создание", TOPIC)
     finally:
@@ -63,8 +69,10 @@ async def send_events() -> None:
         for seq in range(events_per_user):
             for user_id in user_ids:
                 event = {"user_id": user_id, "seq": seq, "action": "click"}
-                # key=user_id - именно это определяет партицию (см. docstring выше).
-                metadata = await producer.send_and_wait(TOPIC, value=event, key=user_id)
+                # key=user_id определяет партицию (см. docstring выше):
+                metadata = await producer.send_and_wait(
+                    TOPIC, value=event, key=user_id
+                )
                 logger.info(
                     "отправлено: user_id=%s seq=%d -> partition=%d offset=%d",
                     user_id,

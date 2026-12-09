@@ -1,4 +1,4 @@
-"""Простой класс Account — предмет тестирования для примера fixtures."""
+"""Простой класс Account: предмет тестирования для примера fixtures."""
 from __future__ import annotations
 
 

@@ -1,12 +1,12 @@
 """Задача: класс RegistrationService ниже нарушает принцип единственной
-ответственности (SRP) — валидация, хеширование пароля и "отправка" письма
+ответственности (SRP) - валидация, хеширование пароля и "отправка" письма
 свалены в один метод. Разбейте это на три отдельных коллаборатора
 (PasswordValidator, PasswordHasher, WelcomeEmailSender) и соберите их
 через RegistrationService, который только координирует вызовы (DIP)."""
 
 
 class RegistrationServiceBad:
-    """Не трогайте — эталон "плохого" поведения для сравнения."""
+    """Не трогайте - эталон "плохого" поведения для сравнения."""
 
     def register(self, email: str, password: str) -> str:
         if len(password) < 8:
@@ -19,7 +19,8 @@ class RegistrationServiceBad:
 
 class PasswordValidator:
     def validate(self, password: str) -> None:
-        raise NotImplementedError  # должно поднимать ValueError при len(password) < 8
+        # должно поднимать ValueError при len(password) < 8
+        raise NotImplementedError
 
 
 class PasswordHasher:
@@ -29,7 +30,8 @@ class PasswordHasher:
 
 class WelcomeEmailSender:
     def send(self, email: str, hashed_password: str) -> str:
-        raise NotImplementedError  # верните f"Добро пожаловать, {email}! (пароль захеширован: {hashed_password})"
+        # верните строку приветствия с хешем пароля:
+        raise NotImplementedError
 
 
 class RegistrationService:
@@ -44,13 +46,16 @@ class RegistrationService:
         self._sender = sender
 
     def register(self, email: str, password: str) -> str:
-        # TODO: скоординируйте вызовы validator.validate, hasher.hash, sender.send
+        # TODO: скоординируйте вызовы validator.validate,
+        # hasher.hash, sender.send
         # и верните результат sender.send(...).
         raise NotImplementedError
 
 
 def main() -> None:
-    service = RegistrationService(PasswordValidator(), PasswordHasher(), WelcomeEmailSender())
+    service = RegistrationService(
+        PasswordValidator(), PasswordHasher(), WelcomeEmailSender()
+    )
 
     result = service.register("user@example.com", "supersecret")
 
@@ -60,14 +65,28 @@ def main() -> None:
     except ValueError:
         rejected_short_password = True
 
-    reference = RegistrationServiceBad().register("user@example.com", "supersecret")
+    reference = RegistrationServiceBad().register(
+        "user@example.com", "supersecret"
+    )
 
     checks = [
-        (result == reference, "результат совпадает с эталонным (плохим) поведением"),
-        (rejected_short_password, "короткий пароль отклоняется через PasswordValidator"),
-        (hasattr(PasswordValidator(), "validate"), "есть отдельный класс-валидатор"),
+        (
+            result == reference,
+            "результат совпадает с эталонным (плохим) поведением",
+        ),
+        (
+            rejected_short_password,
+            "короткий пароль отклоняется через PasswordValidator",
+        ),
+        (
+            hasattr(PasswordValidator(), "validate"),
+            "есть отдельный класс-валидатор",
+        ),
         (hasattr(PasswordHasher(), "hash"), "есть отдельный класс-хешер"),
-        (hasattr(WelcomeEmailSender(), "send"), "есть отдельный класс-отправитель"),
+        (
+            hasattr(WelcomeEmailSender(), "send"),
+            "есть отдельный класс-отправитель",
+        ),
     ]
 
     checks_passed = 0

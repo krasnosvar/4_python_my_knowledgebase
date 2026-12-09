@@ -1,4 +1,6 @@
-"""Простой Stack — один и тот же класс тестируется и unittest, и pytest стилем."""
+"""
+Простой Stack: один и тот же класс тестируется и unittest, и pytest стилем.
+"""
 from __future__ import annotations
 
 

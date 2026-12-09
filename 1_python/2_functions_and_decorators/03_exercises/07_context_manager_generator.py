@@ -1,6 +1,6 @@
 """Упражнение: тот же контекст-менеджер, но через @contextlib.contextmanager.
 
-Требует генераторов (`yield`) — их разбирает раздел 4_iterators_generators.
+Требует генераторов (`yield`) - их разбирает раздел 4_iterators_generators.
 Если он ещё не пройден, отложите это упражнение и вернитесь после него.
 """
 
@@ -13,7 +13,8 @@ events: list[str] = []
 def managed_resource(name: str):
     # TODO: реализуйте генераторную версию контекст-менеджера:
     #   - до yield: добавить f"open:{name}" в events;
-    #   - yield должен отдавать наружу сам `name` (для использования через `as`);
+    #   - yield должен отдавать наружу сам `name`
+    #     (для использования через `as`);
     #   - после yield (в finally): добавить f"close:{name}" в events,
     #     очистка должна происходить даже при исключении в теле `with`.
     raise NotImplementedError
@@ -37,9 +38,13 @@ if __name__ == "__main__":
     except ValueError:
         pass
     else:
-        raise AssertionError("FAIL: исключение должно было пробрасываться наружу")
+        raise AssertionError(
+            "FAIL: исключение должно было пробрасываться наружу"
+        )
 
-    assert events == ["open:cache", "close:cache"], f"FAIL: очистка не произошла: {events}"
+    assert events == ["open:cache", "close:cache"], (
+        f"FAIL: очистка не произошла: {events}"
+    )
     checks_passed += 1
 
     print(f"\n{checks_passed}/{total_checks} проверок пройдено")

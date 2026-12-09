@@ -22,7 +22,9 @@ if __name__ == "__main__":
     total_checks = 2
 
     by_salary = sort_by_salary_desc(records)
-    assert [r["name"] for r in by_salary] == ["Иван", "Пётр", "Анна", "Мария"], (
+    assert [r["name"] for r in by_salary] == [
+        "Иван", "Пётр", "Анна", "Мария"
+    ], (
         f"FAIL: {[r['name'] for r in by_salary]}"
     )
     checks_passed += 1

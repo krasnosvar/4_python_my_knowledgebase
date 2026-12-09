@@ -1,6 +1,7 @@
 # Упражнение 4. Безопасный amend последнего коммита
 
-Теория: [03_conflicts_and_hygiene.md → `git commit --amend`](../01_theory/03_conflicts_and_hygiene.md#git-commit---amend--исправление-последнего-коммита).
+Теория: [03_conflicts_and_hygiene.md
+](../01_theory/03_conflicts_and_hygiene.md) (`git commit --amend`).
 
 ## Подготовка
 
@@ -25,17 +26,17 @@ EOF
 git add parser.py
 git commit -m "fix bug"
 
-echo "# заметки: parse_line теперь бросает ValueError на пустой строке" > parser_notes.md
+echo "# заметки: parse_line бросает ValueError" > parser_notes.md
 ```
 
 Что получилось:
 
-- последний коммит называется `fix bug` — сообщение не объясняет, что
+- последний коммит называется `fix bug` - сообщение не объясняет, что
   изменилось;
 - файл `parser_notes.md` должен был войти в тот же коммит, но его забыли
   добавить.
 
-Коммит существует **только локально** и никуда не отправлен — значит, его
+Коммит существует **только локально** и никуда не отправлен: значит, его
 безопасно переписать.
 
 ## Задание
@@ -45,7 +46,7 @@ echo "# заметки: parse_line теперь бросает ValueError на �
    **и** замените сообщение на осмысленное, например
    `fix: raise ValueError on empty line in parse_line()`.
 
-## Проверь себя
+## Проверить себя
 
 ```bash
 git log --oneline
@@ -63,7 +64,7 @@ a3a3ba2 chore: initial parser
 git show --stat HEAD
 ```
 
-В конце вывода — оба файла:
+В конце вывода - оба файла:
 
 ```
  parser.py       | 2 ++
@@ -85,6 +86,7 @@ nothing to commit, working tree clean
 - `git commit --amend -m "..."` задаёт новое сообщение сразу. Без `-m`
   откроется редактор.
 - Если бы коммит уже был отправлен и его видели коллеги, amend делать не
-  стоило бы — тогда правильный инструмент `git revert` (упражнение 5).
+  стоило бы: тогда правильный инструмент `git revert` (упражнение 5).
 
-Решение: [../04_exercises_answers/04_amend_commit_safely.md](../04_exercises_answers/04_amend_commit_safely.md).
+Решение: [04_amend_commit_safely.md
+](../04_exercises_answers/04_amend_commit_safely.md).

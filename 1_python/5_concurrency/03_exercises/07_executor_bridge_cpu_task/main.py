@@ -42,7 +42,9 @@ async def main() -> None:
     expected = sum(i * i for i in range(3_000_000))
     assert result == expected
     checks_passed += 1
-    assert ticks == 10, "event loop должен был успеть сделать все тики, пока считался CPU-таск"
+    assert ticks == 10, (
+        "event loop должен был успеть сделать все тики, пока считался CPU-таск"
+    )
     checks_passed += 1
 
     print(f"Результат: {result}, тиков event loop: {ticks}")

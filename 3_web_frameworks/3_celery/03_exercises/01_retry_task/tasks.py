@@ -19,7 +19,9 @@ class ExternalServiceError(ConnectionError):
 @app.task
 def unreliable_call(payload: str) -> str:
     if random.random() < 0.5:
-        raise ExternalServiceError(f"внешний сервис недоступен для payload={payload!r}")
+        raise ExternalServiceError(
+            f"внешний сервис недоступен для payload={payload!r}"
+        )
     return f"processed:{payload}"
 
 
@@ -27,5 +29,7 @@ def unreliable_call(payload: str) -> str:
 # в итоге позволит исключению "провалиться" окончательно. Добавьте обработку
 # финальной неудачи: либо через параметр on_failure у задачи (переопределив
 # метод класса Task), либо оборачивая тело функции в try/except и вызывая
-# self.retry(...) вручную в блоке except, а после исчерпания попыток —
-# logger.error("unreliable_call окончательно провалилась для payload=%s", payload)
+# self.retry(...) вручную в блоке except, а после исчерпания попыток -
+# logger.error(
+#     "unreliable_call окончательно провалилась для payload=%s", payload
+# )

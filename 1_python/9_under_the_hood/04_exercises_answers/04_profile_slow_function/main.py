@@ -30,10 +30,10 @@ def find_slowest_function() -> str:
     stats = pstats.Stats(profiler)
 
     candidates = {"fast_part", "slow_part"}
-    best_name = None
+    best_name = ""
     best_tottime = -1.0
 
-    for (filename, lineno, func_name), (cc, nc, tt, ct, callers) in stats.stats.items():
+    for (_f, _l, func_name), (_cc, _nc, tt, _ct, _) in stats.stats.items():
         if func_name in candidates and tt > best_tottime:
             best_tottime = tt
             best_name = func_name
@@ -45,7 +45,9 @@ def main() -> None:
     checks_passed = 0
     total_checks = 1
     slowest = find_slowest_function()
-    assert slowest == "slow_part", f"ожидали 'slow_part', получили {slowest!r}"
+    assert slowest == "slow_part", (
+        f"ожидали 'slow_part', получили {slowest!r}"
+    )
     checks_passed += 1
     print(f"Самая медленная функция по tottime: {slowest}")
     print(f"{checks_passed}/{total_checks} проверок пройдено")

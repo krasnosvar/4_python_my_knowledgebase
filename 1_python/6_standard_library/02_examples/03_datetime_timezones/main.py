@@ -47,7 +47,10 @@ def demo_timedelta() -> None:
     now = datetime.now(timezone.utc)
     in_a_week = now + timedelta(days=7)
     diff = in_a_week - now
-    print(f"через неделю: {in_a_week.date()}, разница в секундах: {diff.total_seconds()}")
+    print(
+        f"через неделю: {in_a_week.date()}, "
+        f"разница в секундах: {diff.total_seconds()}"
+    )
 
 
 def main() -> None:

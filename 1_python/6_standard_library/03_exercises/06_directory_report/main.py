@@ -41,7 +41,9 @@ def main() -> None:
         _make_test_tree(root)
         report = build_report(root)
 
-    assert report[".txt"][0] == 3, f"ожидали 3 .txt файла, получили {report.get('.txt')}"
+    assert report[".txt"][0] == 3, (
+        f"ожидали 3 .txt файла, получили {report.get('.txt')}"
+    )
     checks_passed += 1
     assert report[".log"][0] == 1
     checks_passed += 1

@@ -1,4 +1,4 @@
-"""Упражнение 2 (Kafka) - решение: manual commit ТОЛЬКО после успешной обработки.
+"""Упражнение 2 (Kafka) - решение: manual commit после успеха.
 
 Почему именно так (а не auto-commit) - ответ на "главное" TODO упражнения:
 
@@ -40,7 +40,9 @@ import logging
 
 from aiokafka import AIOKafkaConsumer
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+)
 logger = logging.getLogger("ex2-consumer")
 
 BOOTSTRAP_SERVERS = "localhost:9092"
@@ -50,7 +52,9 @@ GROUP_ID = "ex2-manual-commit-group"
 
 def process_message(payload: dict) -> None:
     if payload["number"] == 5:
-        raise RuntimeError("временная ошибка обработки (например, БД недоступна)")
+        raise RuntimeError(
+            "временная ошибка обработки (например, БД недоступна)"
+        )
     logger.info("обработано сообщение number=%s", payload["number"])
 
 
@@ -70,8 +74,8 @@ async def consume_with_manual_commit() -> None:
                 process_message(message.value)
             except Exception:
                 logger.exception(
-                    "ошибка обработки number=%s (offset=%d) - offset НЕ закоммичен, "
-                    "останавливаемся, чтобы не закоммитить мимо этого сообщения",
+                    "ошибка number=%s (offset=%d) - offset НЕ закоммичен, "
+                    "останавливаемся, чтобы не пропустить сообщение",
                     message.value.get("number"),
                     message.offset,
                 )

@@ -1,6 +1,7 @@
 # Решение: упражнение 4. Безопасный amend последнего коммита
 
-Условие: [../03_exercises/04_amend_commit_safely.md](../03_exercises/04_amend_commit_safely.md).
+Условие: [04_amend_commit_safely.md
+](../03_exercises/04_amend_commit_safely.md).
 
 ```bash
 cd ~/git-practice/ex04

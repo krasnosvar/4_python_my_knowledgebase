@@ -13,7 +13,9 @@ import logging
 
 import pika
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+)
 logger = logging.getLogger("ex3-producer")
 
 RABBITMQ_URL = "amqp://guest:guest@localhost:5672/"
@@ -24,15 +26,29 @@ def publish_logs() -> None:
     connection = pika.BlockingConnection(pika.URLParameters(RABBITMQ_URL))
     channel = connection.channel()
 
-    channel.exchange_declare(exchange=EXCHANGE_NAME, exchange_type="topic", durable=True)
+    channel.exchange_declare(
+        exchange=EXCHANGE_NAME, exchange_type="topic", durable=True
+    )
 
     messages = [
-        ("logs.auth.error", {"service": "auth", "level": "error", "msg": "login failed"}),
-        ("logs.auth.info", {"service": "auth", "level": "info", "msg": "user logged in"}),
-        ("logs.auth.warning", {"service": "auth", "level": "warning", "msg": "slow query"}),
-        ("logs.billing.error", {"service": "billing", "level": "error", "msg": "charge failed"}),
-        ("logs.billing.info", {"service": "billing", "level": "info", "msg": "invoice sent"}),
-        ("logs.shipping.warning", {"service": "shipping", "level": "warning", "msg": "delay"}),
+        ("logs.auth.error", {
+            "service": "auth", "level": "error", "msg": "login failed"
+        }),
+        ("logs.auth.info", {
+            "service": "auth", "level": "info", "msg": "user logged in"
+        }),
+        ("logs.auth.warning", {
+            "service": "auth", "level": "warning", "msg": "slow query"
+        }),
+        ("logs.billing.error", {
+            "service": "billing", "level": "error", "msg": "charge failed"
+        }),
+        ("logs.billing.info", {
+            "service": "billing", "level": "info", "msg": "invoice sent"
+        }),
+        ("logs.shipping.warning", {
+            "service": "shipping", "level": "warning", "msg": "delay"
+        }),
     ]
 
     for routing_key, payload in messages:
@@ -44,7 +60,10 @@ def publish_logs() -> None:
                 content_type="application/json", delivery_mode=2
             ),
         )
-        logger.info("опубликовано: routing_key=%s payload=%s", routing_key, payload)
+        logger.info(
+            "опубликовано: routing_key=%s payload=%s",
+            routing_key, payload
+        )
 
     connection.close()
 

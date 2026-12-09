@@ -37,8 +37,8 @@ def make_cycle(head: ListNode, pos: int) -> ListNode:
 def has_cycle(head: ListNode | None) -> bool:
     """
     TODO: два указателя slow и fast, оба начинают с head. slow двигается
-    на 1 узел за шаг, fast — на 2. Если fast (или fast.next) станет None —
-    цикла нет. Если slow и fast когда-нибудь совпадут (slow is fast) —
+    на 1 узел за шаг, fast - на 2. Если fast (или fast.next) станет None,
+    цикла нет. Если slow и fast когда-нибудь совпадут (slow is fast) -
     цикл есть.
     """
     raise NotImplementedError

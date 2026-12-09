@@ -15,7 +15,9 @@ class ListHandler(logging.Handler):
         self.records.append(self.format(record))
 
 
-def configure_logger(log_file: Path, in_memory_records: list[str]) -> logging.Logger:
+def configure_logger(
+    log_file: Path, in_memory_records: list[str]
+) -> logging.Logger:
     logger = logging.getLogger("myapp")
     logger.setLevel(logging.DEBUG)
     logger.handlers.clear()
@@ -61,7 +63,7 @@ def main() -> None:
     ], in_memory_records
     checks_passed += 1
 
-    print("Файл содержит все уровни, in-memory — только WARNING+:")
+    print("Файл содержит все уровни, in-memory: только WARNING+:")
     print(in_memory_records)
     print(f"{checks_passed}/{total_checks} проверок пройдено")
 

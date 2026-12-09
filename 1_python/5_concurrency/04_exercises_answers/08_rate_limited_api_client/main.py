@@ -20,7 +20,9 @@ class RateLimiter:
             self._next_allowed = max(now, self._next_allowed) + self._interval
 
 
-async def call_api(limiter: RateLimiter, n: int, timestamps: list[float]) -> None:
+async def call_api(
+    limiter: RateLimiter, n: int, timestamps: list[float]
+) -> None:
     await limiter.acquire()
     timestamps.append(time.monotonic())
 

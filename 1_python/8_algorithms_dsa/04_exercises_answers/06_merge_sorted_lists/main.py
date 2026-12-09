@@ -27,7 +27,9 @@ def to_list(head: ListNode | None) -> list[int]:
     return result
 
 
-def merge_two_lists(l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
+def merge_two_lists(
+    l1: ListNode | None, l2: ListNode | None
+) -> ListNode | None:
     dummy = ListNode(0)
     tail = dummy
     while l1 is not None and l2 is not None:

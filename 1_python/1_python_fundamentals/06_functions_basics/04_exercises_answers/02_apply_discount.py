@@ -10,7 +10,9 @@ def _self_check() -> None:
     total_checks = 3
 
     result = apply_discount(100)
-    assert result == 90, f"Ожидалось 90 (скидка по умолчанию 10%), получено {result}"
+    assert result == 90, (
+        f"Ожидалось 90 (скидка по умолчанию 10%), получено {result}"
+    )
     checks_passed += 1
     print("PASS: apply_discount(100) == 90 (скидка по умолчанию)")
 

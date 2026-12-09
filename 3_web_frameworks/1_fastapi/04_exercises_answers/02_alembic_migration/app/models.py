@@ -20,4 +20,6 @@ class Item(Base):
     created_at: Mapped[datetime] = mapped_column(default=utcnow)
     # Добавлено миграцией 0002_add_in_stock_column.py к уже существующей
     # таблице items (см. server_default в этой миграции).
-    in_stock: Mapped[bool] = mapped_column(Boolean, default=True, server_default="1")
+    in_stock: Mapped[bool] = mapped_column(
+        Boolean, default=True, server_default="1"
+    )

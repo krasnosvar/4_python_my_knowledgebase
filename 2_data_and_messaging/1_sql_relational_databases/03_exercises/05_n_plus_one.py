@@ -17,7 +17,13 @@ from typing import Iterator, List, Tuple
 
 from sqlalchemy import ForeignKey, String, create_engine, event, select
 from sqlalchemy.engine import Engine
-from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship
+from sqlalchemy.orm import (
+    DeclarativeBase,
+    Mapped,
+    Session,
+    mapped_column,
+    relationship,
+)
 
 import os
 
@@ -58,7 +64,9 @@ class QueryCounter:
     def __init__(self) -> None:
         self.count = 0
 
-    def __call__(self, conn, cursor, statement, parameters, context, executemany) -> None:
+    def __call__(
+        self, conn, cursor, statement, parameters, context, executemany
+    ) -> None:
         self.count += 1
 
 
@@ -83,7 +91,9 @@ def load_authors_with_books(session: Session) -> List[Tuple[str, List[str]]]:
     return result
 
 
-def load_authors_with_books_fixed(session: Session) -> List[Tuple[str, List[str]]]:
+def load_authors_with_books_fixed(
+    session: Session,
+) -> List[Tuple[str, List[str]]]:
     """TODO: перепишите эту функцию так, чтобы она возвращала тот же
     результат, что и load_authors_with_books, но за фиксированное
     небольшое число запросов вместо 1+N.
@@ -109,13 +119,19 @@ if __name__ == "__main__":
     with count_queries(engine) as counter, Session(engine) as session:
         data = load_authors_with_books(session)
         print(f"Авторов: {len(data)}, запросов к БД: {counter.count}")
-        assert counter.count > len(data), "Ожидался N+1: запросов должно быть больше, чем авторов"
+        assert counter.count > len(data), (
+            "Ожидался N+1: запросов должно быть больше, чем авторов"
+        )
 
     print("\n=== После исправления ===")
     with count_queries(engine) as counter, Session(engine) as session:
         data_fixed = load_authors_with_books_fixed(session)
         print(f"Авторов: {len(data_fixed)}, запросов к БД: {counter.count}")
-        assert counter.count <= 2, f"Ожидалось не более 2 запросов, получили {counter.count}"
+        assert counter.count <= 2, (
+            f"Ожидалось не более 2 запросов, получили {counter.count}"
+        )
 
-    assert sorted(data) == sorted(data_fixed), "Результат должен совпадать с исходной версией"
+    assert sorted(data) == sorted(data_fixed), (
+        "Результат должен совпадать с исходной версией"
+    )
     print("\nOK: результат совпадает, количество запросов заметно меньше")

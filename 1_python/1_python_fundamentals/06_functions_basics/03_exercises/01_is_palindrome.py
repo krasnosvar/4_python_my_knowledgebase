@@ -10,7 +10,9 @@ TODO: реализуйте is_palindrome так, чтобы она возвра�
 
 
 def is_palindrome(text: str) -> bool:
-    raise NotImplementedError("Соберите перевёрнутую строку циклом for и сравните с text")
+    raise NotImplementedError(
+        "Соберите перевёрнутую строку циклом for и сравните с text"
+    )
 
 
 def _self_check() -> None:

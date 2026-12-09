@@ -84,7 +84,8 @@ def transfer_money(
 
             if current_balance < amount:
                 raise InsufficientFundsError(
-                    f"У {from_name} недостаточно средств: {current_balance} < {amount}"
+                    f"У {from_name} недостаточно средств: "
+                    f"{current_balance} < {amount}"
                 )
 
             cur.execute(
@@ -117,7 +118,10 @@ if __name__ == "__main__":
 
         print("=== Сценарий 1: обычный перевод ===")
         transfer_money(conn, "Alice", "Bob", 200.00)
-        print(f"Alice: {get_balance(conn, 'Alice')}, Bob: {get_balance(conn, 'Bob')}")
+        print(
+            f"Alice: {get_balance(conn, 'Alice')}, "
+            f"Bob: {get_balance(conn, 'Bob')}"
+        )
 
         print("\n=== Сценарий 2: недостаточно средств ===")
         balance_before = get_balance(conn, "Carol")
@@ -126,14 +130,18 @@ if __name__ == "__main__":
         except InsufficientFundsError as exc:
             print(f"Ожидаемая ошибка: {exc}")
         balance_after = get_balance(conn, "Carol")
-        assert balance_before == balance_after, "Баланс не должен был измениться!"
+        assert (
+            balance_before == balance_after
+        ), "Баланс не должен был измениться!"
         print("OK: баланс Carol не изменился")
 
         print("\n=== Сценарий 3: сбой между списанием и зачислением ===")
         alice_before = get_balance(conn, "Alice")
         bob_before = get_balance(conn, "Bob")
         try:
-            transfer_money(conn, "Alice", "Bob", 100.00, simulate_crash_after_debit=True)
+            transfer_money(
+                conn, "Alice", "Bob", 100.00, simulate_crash_after_debit=True
+            )
         except RuntimeError as exc:
             print(f"'Сбой': {exc}")
         alice_after = get_balance(conn, "Alice")

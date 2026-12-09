@@ -32,14 +32,18 @@ if __name__ == "__main__":
 
     assert add(2, 3) == 5
     checks_passed += 1
-    assert build_url("example.com", 8080, secure=True, path="/api") == "https://example.com:8080/api"
+    expected_url = "https://example.com:8080/api"
+    assert build_url("example.com", 8080, secure=True, path="/api") == (
+        expected_url
+    )
     checks_passed += 1
     assert build_url("localhost") == "http://localhost:80/"
     checks_passed += 1
 
     assert call_log[0] == ((2, 3), {}), f"FAIL: {call_log[0]}"
     checks_passed += 1
-    assert call_log[1] == (("example.com", 8080), {"secure": True, "path": "/api"}), (
+    expected_entry = (("example.com", 8080), {"secure": True, "path": "/api"})
+    assert call_log[1] == expected_entry, (
         f"FAIL: {call_log[1]}"
     )
     checks_passed += 1

@@ -11,13 +11,14 @@ import time
 
 async def worker(name: str, delay: float) -> str:
     print(f"[{name}] старт")
-    await asyncio.sleep(delay)  # точка переключения — event loop может уйти к другой задаче
+    # Точка переключения: event loop может уйти к другой задаче:
+    await asyncio.sleep(delay)
     print(f"[{name}] финиш")
     return f"{name}-done"
 
 
 async def sequential_await() -> float:
-    """await по очереди — НЕ конкурентно, суммарное время растёт линейно."""
+    """await по очереди: не конкурентно, суммарное время растёт линейно."""
     start = time.perf_counter()
     await worker("seq-1", 0.3)
     await worker("seq-2", 0.3)
@@ -25,7 +26,7 @@ async def sequential_await() -> float:
 
 
 async def concurrent_with_tasks() -> float:
-    """create_task планирует выполнение немедленно — задачи идут конкурентно."""
+    """create_task планирует немедленно: задачи идут конкурентно."""
     start = time.perf_counter()
     t1 = asyncio.create_task(worker("task-1", 0.3))
     t2 = asyncio.create_task(worker("task-2", 0.3))
@@ -41,7 +42,9 @@ async def main() -> None:
     conc_time = await concurrent_with_tasks()
     print(f"\nС create_task: {conc_time:.2f}s")
 
-    assert conc_time < seq_time, "конкурентный запуск должен быть быстрее последовательного await"
+    assert conc_time < seq_time, (
+        "конкурентный запуск должен быть быстрее последовательного await"
+    )
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ from sqlalchemy import engine_from_config, pool
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
 from app.database import Base  # noqa: E402
-from app import models  # noqa: E402,F401  — регистрирует модели в Base.metadata
+from app import models  # noqa: E402,F401  - регистрирует модели в Base.metadata
 
 config = context.config
 
@@ -42,7 +42,9 @@ def run_migrations_online() -> None:
     )
 
     with connectable.connect() as connection:
-        context.configure(connection=connection, target_metadata=target_metadata)
+        context.configure(
+            connection=connection, target_metadata=target_metadata
+        )
 
         with context.begin_transaction():
             context.run_migrations()

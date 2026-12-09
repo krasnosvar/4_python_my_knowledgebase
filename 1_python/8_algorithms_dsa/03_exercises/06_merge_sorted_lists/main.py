@@ -33,10 +33,12 @@ def to_list(head: ListNode | None) -> list[int]:
     return result
 
 
-def merge_two_lists(l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
+def merge_two_lists(
+    l1: ListNode | None, l2: ListNode | None
+) -> ListNode | None:
     """
     TODO: использовать dummy-узел и указатель tail. Пока оба списка
-    непусты — сравнивать головы, присоединять к tail меньший узел,
+    непусты: сравнивать головы, присоединять к tail меньший узел,
     сдвигать соответствующий указатель списка и tail. После цикла
     присоединить остаток непустого списка (l1 или l2) целиком.
     Вернуть dummy.next.

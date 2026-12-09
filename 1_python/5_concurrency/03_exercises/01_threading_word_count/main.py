@@ -44,7 +44,9 @@ def main() -> None:
     expected = len("slovo slovo slovo document 0".split()) * len(doc_ids)
     assert total == expected, f"ожидали {expected} слов, получили {total}"
     checks_passed += 1
-    assert elapsed < 0.5, "потоки должны обработать документы конкурентно (< 0.5s)"
+    assert elapsed < 0.5, (
+        "потоки должны обработать документы конкурентно (< 0.5s)"
+    )
     checks_passed += 1
 
     print(f"Суммарно слов: {total}, время: {elapsed:.2f}s")

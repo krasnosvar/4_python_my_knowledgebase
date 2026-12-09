@@ -1,4 +1,4 @@
-"""Задача: реализуйте ComparableMixin — миксин, который добавляет __lt__,
+"""Задача: реализуйте ComparableMixin - миксин, который добавляет __lt__,
 __le__, __gt__, __ge__ на основе одного метода _sort_key(), который должны
 предоставить классы-потребители. Примешайте его к двум несвязанным классам."""
 
@@ -6,14 +6,20 @@ from functools import total_ordering
 
 
 class ComparableMixin:
-    """Классы-потребители обязаны реализовать _sort_key() -> сравнимое значение."""
+    """Классы-потребители обязаны реализовать _sort_key() ->
+    сравнимое значение.
+    """
 
     def _sort_key(self):
-        raise NotImplementedError("классы-потребители должны переопределить _sort_key()")
+        raise NotImplementedError(
+            "классы-потребители должны переопределить _sort_key()"
+        )
 
-    # TODO: реализуйте __eq__ и __lt__ через self._sort_key() и other._sort_key().
-    # Остальные операторы сравнения можно получить декоратором functools.total_ordering
-    # (уже импортирован) — примените его к классам-потребителям ниже.
+    # TODO: реализуйте __eq__ и __lt__ через self._sort_key()
+    # и other._sort_key().
+    # Остальные операторы сравнения можно получить декоратором
+    # functools.total_ordering (уже импортирован) -
+    # примените его к классам-потребителям ниже.
     def __eq__(self, other: object) -> bool:
         raise NotImplementedError
 
@@ -48,10 +54,19 @@ def main() -> None:
 
     checks = [
         (bob < alice, "Employee: сравнение по зарплате (<)"),
-        (alice > bob, "Employee: сравнение по зарплате (>) через total_ordering"),
+        (
+            alice > bob,
+            "Employee: сравнение по зарплате (>) через total_ordering",
+        ),
         (alice >= alice, "Employee: >= через total_ordering"),
-        (cheap < expensive, "Product: сравнение по цене (<) — тот же миксин, другой класс"),
-        (sorted([alice, bob], key=lambda e: e._sort_key())[0].name == "Bob", "сортировка сотрудников"),
+        (
+            cheap < expensive,
+            "Product: сравнение по цене (<) - тот же миксин, другой класс",
+        ),
+        (
+            sorted([alice, bob], key=lambda e: e._sort_key())[0].name == "Bob",
+            "сортировка сотрудников",
+        ),
     ]
 
     checks_passed = 0

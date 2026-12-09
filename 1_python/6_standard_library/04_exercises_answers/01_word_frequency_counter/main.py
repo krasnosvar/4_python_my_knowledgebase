@@ -23,7 +23,9 @@ def main() -> None:
     result = top_words(TEXT, 3)
     print(result)
 
-    assert result[0] == ("the", 5), f"ожидали ('the', 5) первым, получили {result[0]}"
+    assert result[0] == ("the", 5), (
+        f"ожидали ('the', 5) первым, получили {result[0]}"
+    )
     checks_passed += 1
     assert len(result) == 3
     checks_passed += 1

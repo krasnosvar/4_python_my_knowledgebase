@@ -16,4 +16,5 @@ class Command(BaseCommand):
             for book in Book.objects.all():
                 self.stdout.write(f"{book.title} -- {book.author.name}")
 
-        self.stdout.write(self.style.WARNING(f"\nЗапросов выполнено: {len(ctx.captured_queries)}"))
+        msg = f"\nЗапросов выполнено: {len(ctx.captured_queries)}"
+        self.stdout.write(self.style.WARNING(msg))

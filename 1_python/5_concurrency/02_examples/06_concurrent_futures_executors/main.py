@@ -7,7 +7,11 @@ ThreadPoolExecutor и ProcessPoolExecutor: единый API concurrent.futures
 from __future__ import annotations
 
 import time
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
+from concurrent.futures import (
+    ProcessPoolExecutor,
+    ThreadPoolExecutor,
+    as_completed,
+)
 
 
 def fake_io(name: str) -> str:
@@ -28,7 +32,8 @@ def demo_thread_pool() -> None:
         futures = {pool.submit(fake_io, name): name for name in names}
         for future in as_completed(futures):
             print(f"готово: {future.result()}")
-    print(f"время: {time.perf_counter() - start:.2f}s (не 6 x 0.2s благодаря потокам)\n")
+    elapsed = time.perf_counter() - start
+    print(f"время: {elapsed:.2f}s (не 6 x 0.2s благодаря потокам)\n")
 
 
 def demo_process_pool() -> None:

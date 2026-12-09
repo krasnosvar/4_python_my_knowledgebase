@@ -2,7 +2,7 @@
 
 ## О чём эта тема (краткий контекст)
 
-System Design — дисциплина о проектировании масштабируемых, отказоустойчивых
+System Design - дисциплина о проектировании масштабируемых, отказоустойчивых
 и поддерживаемых систем. Базовые архитектурные компромиссы (монолит против
 микросервисов, кэширование, шардирование, брокеры сообщений, API Gateway)
 одинаковы в любом языке, но в Python они преломляются через специфику
@@ -13,7 +13,8 @@ CPython (GIL, стоимость памяти PyObject, pre-fork воркеры 
 > **Фундаментальная теория System Design:** Полный язык-агностичный курс по
 > архитектуре, распределённым системам, консенсусу, репликации и разбору
 > кейсов находится в
-> [5_devops_sre_knowledgebase → 14_system_design](../../5_devops_sre_knowledgebase/14_system_design/).
+> [14_system_design в DevOps-базе
+> ](../../5_devops_sre_knowledgebase/14_system_design/README.md).
 > Здесь мы фокусируемся на специфике реализации и эксплуатации в Python.
 
 ## Зачем этот раздел
@@ -29,7 +30,7 @@ Django и микросервисами на FastAPI, рассчитать чис
 
 - Уверенный Python на уровне [1_python](../1_python/), особенно
   [5_concurrency](../1_python/5_concurrency/) (GIL, потоки, процессы,
-  `asyncio`) — примеры написаны на чистом Python 3.12+ без внешних
+  `asyncio`) - примеры написаны на чистом Python 3.12+ без внешних
   зависимостей.
 - Желательно пройти [2_data_and_messaging](../2_data_and_messaging/) (SQL,
   Redis, брокеры) и [3_web_frameworks](../3_web_frameworks/) (FastAPI,
@@ -39,31 +40,31 @@ Django и микросервисами на FastAPI, рассчитать чис
 
 Каждая тема наполняется по единому стандарту базы:
 
-- `01_theory/` — теория с кратким контекстом, ссылкой на фундаментальную
+- `01_theory/` - теория с кратким контекстом, ссылкой на фундаментальную
   базу и глубоким разбором специфики Python (CPython, ASGI/WSGI, ORM,
   `asyncio`);
-- `02_examples/` — самодостаточные рабочие примеры на чистом Python;
-- `03_exercises/` — архитектурные сценарии и задачи на расчёт/проектирование;
-- `04_exercises_answers/` — эталонные инженерные разборы для самопроверки.
+- `02_examples/` - самодостаточные рабочие примеры на чистом Python;
+- `03_exercises/` - архитектурные сценарии и задачи на расчёт/проектирование;
+- `04_exercises_answers/` - эталонные инженерные разборы для самопроверки.
 
 ## Темы
 
-1. [01_architecture_styles](01_architecture_styles/) — архитектурные стили в
+1. [01_architecture_styles](01_architecture_styles/) - архитектурные стили в
    Python: модульный монолит (Django/FastAPI, `import-linter`) против
    микросервисов, Clean Architecture и DDD (`Protocol`, `dataclasses`,
    Unit of Work со SQLAlchemy), контракты API (REST/Pydantic v2, `grpc.aio`,
    GraphQL Strawberry и DataLoader).
-2. [02_performance_and_scaling](02_performance_and_scaling/) —
+2. [02_performance_and_scaling](02_performance_and_scaling/) -
    производительность и масштабирование в Python: GIL (PEP 703), блокировка
    event loop, расчёт воркеров Gunicorn/Uvicorn, профилирование (`py-spy`,
    `Memray`), in-memory и распределённое кэширование (`lru_cache`, утечки
    памяти, Singleflight на `asyncio.Lock`), шардирование и `RoutingSession`.
-3. [03_distributed_components](03_distributed_components/) — компоненты
+3. [03_distributed_components](03_distributed_components/) - компоненты
    распределённой системы в Python: пулы соединений SQLAlchemy + PgBouncer,
    Transactional Outbox, идемпотентные воркеры Celery/Kafka, каскадные
    таймауты в `httpx`, ретраи с джиттером, Circuit Breaker и Graceful
    Shutdown в Kubernetes (`SIGTERM`, `lifespan`).
-4. [04_case_studies](04_case_studies/) — сквозные кейсы на Python: система
+4. [04_case_studies](04_case_studies/) - сквозные кейсы на Python: система
    денежных переводов (`Decimal`, `SELECT FOR UPDATE` в порядке ID, Double
    Entry Ledger, Outbox) и галерея изображений (Presigned S3 URL, проверка
    magic bytes, защита от Decompression Bomb в Pillow, фоновый ресайз в
@@ -84,5 +85,5 @@ Django и микросервисами на FastAPI, рассчитать чис
 Когда вы можете по требованиям к продукту и профилю нагрузки обосновать выбор
 архитектуры и модели воркеров в Python, рассчитать пулы соединений к БД,
 объяснить защиту от гонок и повторной доставки сообщений, а ваши решения
-кейсов в `04_case_studies` учитывают все граничные случаи рантайма и БД —
+кейсов в `04_case_studies` учитывают все граничные случаи рантайма и БД -
 раздел освоен.

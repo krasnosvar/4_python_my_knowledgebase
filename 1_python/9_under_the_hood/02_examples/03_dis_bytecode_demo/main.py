@@ -35,7 +35,7 @@ def main() -> None:
     print("\nmembership_in:")
     dis.dis(membership_in)
     print(
-        "\nчисло инструкций membership_in обычно меньше — "
+        "\nчисло инструкций membership_in обычно меньше - "
         "сравнение с константным кортежем компилируется компактнее"
     )
 

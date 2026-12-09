@@ -9,7 +9,9 @@ TODO: реализуйте is_eligible с помощью сравнений и a
 
 
 def is_eligible(age: int, used_promo: bool) -> bool:
-    raise NotImplementedError("Верните True, если 18 <= age <= 65 и не used_promo")
+    raise NotImplementedError(
+        "Верните True, если 18 <= age <= 65 и не used_promo"
+    )
 
 
 def _self_check() -> None:

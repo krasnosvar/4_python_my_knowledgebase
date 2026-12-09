@@ -6,7 +6,9 @@ import logging
 
 import pika
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+)
 logger = logging.getLogger("ex4-producer")
 
 RABBITMQ_URL = "amqp://guest:guest@localhost:5672/"
@@ -18,7 +20,9 @@ def publish_payments() -> None:
     connection = pika.BlockingConnection(pika.URLParameters(RABBITMQ_URL))
     channel = connection.channel()
 
-    channel.exchange_declare(exchange=EXCHANGE_NAME, exchange_type="direct", durable=True)
+    channel.exchange_declare(
+        exchange=EXCHANGE_NAME, exchange_type="direct", durable=True
+    )
 
     payments = [
         {"payment_id": "pay-1", "amount": 100},

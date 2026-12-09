@@ -12,7 +12,9 @@ COMMANDS: dict[str, Callable[..., None]] = {}
 
 
 def command(name: str) -> Callable[[Callable[..., None]], Callable[..., None]]:
-    """Декоратор-фабрика: регистрирует функцию под именем `name` в реестре команд."""
+    """Декоратор-фабрика: регистрирует функцию под именем `name`
+    в реестре команд.
+    """
 
     def decorator(func: Callable[..., None]) -> Callable[..., None]:
         COMMANDS[name] = func
@@ -41,7 +43,9 @@ def dispatch(name: str, *args, **kwargs) -> None:
 
 @contextmanager
 def temporary_workspace():
-    """Контекст-менеджер: создаёт временную директорию и гарантированно удаляет её."""
+    """Контекст-менеджер: создаёт временную директорию и
+    гарантированно удаляет её.
+    """
     path = tempfile.mkdtemp(prefix="cli_workspace_")
     print(f"Создана временная директория: {path}")
     try:

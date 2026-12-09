@@ -13,7 +13,8 @@ class Point:
         raise NotImplementedError("Реализуйте __eq__")
 
     def __hash__(self) -> int:
-        # TODO: верните хеш, согласованный с __eq__ (от кортежа (self.x, self.y))
+        # TODO: верните хеш, согласованный с __eq__
+        # (от кортежа (self.x, self.y))
         raise NotImplementedError("Реализуйте __hash__")
 
 
@@ -41,7 +42,10 @@ def main() -> None:
         (p1 != p3, "Point(1, 2) != Point(3, 4)"),
         (hash(p1) == hash(p2), "hash(p1) == hash(p2)"),
         (len(points_set) == 2, "дедупликация Point в множестве"),
-        (lookup[p2] == "первая точка", "поиск значения в словаре по равному Point"),
+        (
+            lookup[p2] == "первая точка",
+            "поиск значения в словаре по равному Point",
+        ),
     ]
 
     checks_passed = 0

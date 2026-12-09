@@ -18,23 +18,23 @@
 ## Что нужно знать заранее
 
 Темы [1.5](../05_collections/) (коллекции), [1.6](../06_functions_basics/)
-(функции) и [1.7](../07_exceptions/) (исключения и traceback — пригодится,
+(функции) и [1.7](../07_exceptions/) (исключения и traceback - пригодится,
 чтобы прочитать `ModuleNotFoundError`/`NameError`).
 
 ## Структура раздела
 
-- **[01_theory/](./01_theory/)** — теория:
-  - [01_modules_and_imports.md](./01_theory/01_modules_and_imports.md) —
+- **[01_theory/](./01_theory/)** - теория:
+  - [01_modules_and_imports.md](./01_theory/01_modules_and_imports.md) -
     модуль как файл, три формы `import`, `math`/`random`/`decimal`/`copy`,
     `__name__`, пакеты, `pip` и виртуальные окружения в двух словах.
-- **[02_examples/](./02_examples/)** — практические примеры:
-  - [01_dice_and_geometry.py](./02_examples/01_dice_and_geometry.py) — все
+- **[02_examples/](./02_examples/)** - практические примеры:
+  - [01_dice_and_geometry.py](./02_examples/01_dice_and_geometry.py) - все
     три формы импорта и функция `main()` под `if __name__ == "__main__":`.
-- **[03_exercises/](./03_exercises/)** — задачи с самопроверкой (`PASS` по
+- **[03_exercises/](./03_exercises/)** - задачи с самопроверкой (`PASS` по
   каждой проверке):
-  - `01_circle_area` — `import math`, константа `math.pi`.
-  - `02_hypotenuse` — `from math import sqrt`.
-- **[04_exercises_answers/](./04_exercises_answers/)** — эталонные решения.
+  - `01_circle_area` - `import math`, константа `math.pi`.
+  - `02_hypotenuse` - `from math import sqrt`.
+- **[04_exercises_answers/](./04_exercises_answers/)** - эталонные решения.
 
 ## Как проходить
 
@@ -53,7 +53,7 @@
 ## Когда двигаться дальше
 
 Если вы можете подключить функцию из стандартной библиотеки и объяснить,
-зачем в каждом упражнении стоит `if __name__ == "__main__":` — основы языка
+зачем в каждом упражнении стоит `if __name__ == "__main__":` - основы языка
 пройдены. Двигайтесь к
 [2_functions_and_decorators](../../2_functions_and_decorators/README.md):
 функции как объекты первого класса, замыкания и декораторы.

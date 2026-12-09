@@ -27,9 +27,15 @@ from pika.adapters.blocking_connection import BlockingChannel
 from pika.spec import Basic, BasicProperties
 
 sys.path.append(str(Path(__file__).resolve().parents[2] / "02_examples"))
-from retry_with_backoff import RetryExhaustedError, retry_with_backoff  # noqa: E402
+# noqa: E402
+from retry_with_backoff import (
+    RetryExhaustedError,
+    retry_with_backoff,
+)
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+)
 logger = logging.getLogger("ex4-consumer")
 
 RABBITMQ_URL = "amqp://guest:guest@localhost:5672/"
@@ -44,18 +50,24 @@ DLQ_QUEUE = "payments_dlq"
 
 def declare_topology(channel: BlockingChannel) -> None:
     # DLX + DLQ: единственная очередь-приёмник "мёртвых" сообщений.
-    channel.exchange_declare(exchange=DLX_EXCHANGE, exchange_type="fanout", durable=True)
+    channel.exchange_declare(
+        exchange=DLX_EXCHANGE, exchange_type="fanout", durable=True
+    )
     channel.queue_declare(queue=DLQ_QUEUE, durable=True)
     channel.queue_bind(queue=DLQ_QUEUE, exchange=DLX_EXCHANGE)
 
-    # Основной exchange + очередь, с указанием, куда переслать мёртвые сообщения.
-    channel.exchange_declare(exchange=MAIN_EXCHANGE, exchange_type="direct", durable=True)
+    # Основной exchange + очередь (куда переслать мертвые сообщения):
+    channel.exchange_declare(
+        exchange=MAIN_EXCHANGE, exchange_type="direct", durable=True
+    )
     channel.queue_declare(
         queue=MAIN_QUEUE,
         durable=True,
         arguments={"x-dead-letter-exchange": DLX_EXCHANGE},
     )
-    channel.queue_bind(queue=MAIN_QUEUE, exchange=MAIN_EXCHANGE, routing_key=ROUTING_KEY)
+    channel.queue_bind(
+        queue=MAIN_QUEUE, exchange=MAIN_EXCHANGE, routing_key=ROUTING_KEY
+    )
 
 
 @retry_with_backoff(max_attempts=3, base_delay=1.0, max_delay=5.0)

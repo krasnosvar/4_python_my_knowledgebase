@@ -1,28 +1,28 @@
 # Пример: FastAPI + SQLAlchemy 2.0 + Alembic
 
 Небольшое рабочее приложение "items service": пара эндпоинтов, Pydantic v2
-модели с валидацией и вложенной схемой, SQLAlchemy 2.0 (`Mapped`/`mapped_column`)
-и миграция схемы через Alembic.
+модели с валидацией и вложенной схемой, SQLAlchemy 2.0
+(`Mapped`/`mapped_column`) и миграция схемы через Alembic.
 
-Для простоты запуска используется sqlite-файл (`app.db`) вместо PostgreSQL —
+Для простоты запуска используется sqlite-файл (`app.db`) вместо PostgreSQL -
 не нужно поднимать внешнюю БД. В реальном async-сервисе на месте
 `create_engine`/`sessionmaker` (синхронный SQLAlchemy) был бы
-`create_async_engine`/`async_sessionmaker` поверх `asyncpg` — см.
+`create_async_engine`/`async_sessionmaker` поверх `asyncpg` - см.
 `01_theory/02_async_endpoints.md` о том, когда это действительно нужно.
 
 ## Структура
 
 ```
 app/
-  main.py          — создание FastAPI(), подключение роутера
-  database.py       — engine, SessionLocal, Base
-  models.py          — SQLAlchemy-модель Item
-  schemas.py          — Pydantic-схемы: ItemCreate (валидация), ItemRead (с вложенной ItemMeta)
-  dependencies.py      — get_db(): yield-зависимость для сессии БД
-  routers/items.py       — эндпоинты /items
+  main.py          - создание FastAPI(), подключение роутера
+  database.py       - engine, SessionLocal, Base
+  models.py          - SQLAlchemy-модель Item
+  schemas.py          - Pydantic-схемы: ItemCreate, ItemRead (с ItemMeta)
+  dependencies.py      - get_db(): yield-зависимость для сессии БД
+  routers/items.py       - эндпоинты /items
 alembic/
-  env.py              — настроен на Base.metadata из app.database/app.models
-  versions/0001_...     — миграция создания таблицы items
+  env.py              - настроен на Base.metadata из app.database/app.models
+  versions/0001_...     - миграция создания таблицы items
 alembic.ini
 requirements.txt
 ```
@@ -41,7 +41,7 @@ alembic upgrade head
 uvicorn app.main:app --reload
 ```
 
-Приложение поднимется на `http://127.0.0.1:8000`, интерактивная документация —
+Приложение поднимется на `http://127.0.0.1:8000`, интерактивная документация -
 на `http://127.0.0.1:8000/docs`.
 
 ## Примеры запросов
@@ -72,7 +72,7 @@ curl http://127.0.0.1:8000/items/1
 curl http://127.0.0.1:8000/items/1/with-external-check
 ```
 
-Провалить валидацию (пустое имя, отрицательная цена) — вернётся `422` со
+Провалить валидацию (пустое имя, отрицательная цена) - вернётся `422` со
 списком ошибок от Pydantic:
 
 ```bash
@@ -87,5 +87,6 @@ curl -X POST http://127.0.0.1:8000/items \
 alembic current       # какая миграция применена сейчас
 alembic history         # цепочка миграций
 alembic downgrade -1    # откатить последнюю миграцию
-alembic revision --autogenerate -m "описание изменения"   # сгенерировать новую миграцию по diff с моделями
+# сгенерировать новую миграцию по diff с моделями:
+alembic revision --autogenerate -m "описание изменения"
 ```

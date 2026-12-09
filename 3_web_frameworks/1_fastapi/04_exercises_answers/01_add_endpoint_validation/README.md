@@ -1,7 +1,7 @@
 # Решение упражнения 1: эндпоинт с валидацией (PATCH /items/{id})
 
-Готовое решение задачи из `03_exercises/01_add_endpoint_validation/`: `ItemUpdate`
-с опциональными полями и валидацией, `PATCH /items/{item_id}`, обновляющий
+Готовое решение задачи из `03_exercises/01_add_endpoint_validation/`:
+модель `ItemUpdate` с валидацией, `PATCH /items/{item_id}`, обновляющий
 только реально переданные поля через `model_dump(exclude_unset=True)`.
 
 ## Как запустить и проверить
@@ -10,7 +10,8 @@
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-python3 -c "from app.database import Base, engine; from app import models; Base.metadata.create_all(engine)"
+python3 -c "from app.database import Base, engine; \
+from app import models; Base.metadata.create_all(engine)"
 uvicorn app.main:app --reload
 ```
 

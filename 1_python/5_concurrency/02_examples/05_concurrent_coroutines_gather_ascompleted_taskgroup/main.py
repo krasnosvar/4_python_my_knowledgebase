@@ -1,5 +1,5 @@
 """
-gather vs as_completed vs TaskGroup — три способа запустить корутины
+gather vs as_completed vs TaskGroup: три способа запустить корутины
 конкурентно, с разной семантикой порядка и обработки ошибок.
 
 Требует Python 3.11+ (TaskGroup).
@@ -82,7 +82,9 @@ async def demo_taskgroup_cancels_siblings() -> None:
     except* ValueError as eg:
         print(f"поймано исключений в группе: {len(eg.exceptions)}")
 
-    assert cancelled["long_task"], "долгая задача должна быть отменена при ошибке соседа"
+    assert cancelled["long_task"], (
+        "долгая задача должна быть отменена при ошибке соседа"
+    )
 
 
 async def main() -> None:

@@ -1,4 +1,6 @@
-"""Решение: декоратор @timed с сохранением метаданных и записью времени выполнения."""
+"""Решение: декоратор @timed с сохранением метаданных и записью
+времени выполнения.
+"""
 
 import time
 from functools import wraps
@@ -33,14 +35,20 @@ if __name__ == "__main__":
 
     assert slow_add.__name__ == "slow_add", "FAIL: __name__ не сохранён"
     checks_passed += 1
-    assert slow_add.__doc__ == "Складывает два числа с искусственной задержкой.", (
+    assert slow_add.__doc__ == (
+        "Складывает два числа с искусственной задержкой."
+    ), (
         "FAIL: __doc__ не сохранён"
     )
     checks_passed += 1
 
-    assert hasattr(slow_add, "last_duration"), "FAIL: нет атрибута last_duration"
+    assert hasattr(slow_add, "last_duration"), (
+        "FAIL: нет атрибута last_duration"
+    )
     checks_passed += 1
-    assert slow_add.last_duration >= 0.01, "FAIL: время выполнения не зафиксировано корректно"
+    assert slow_add.last_duration >= 0.01, (
+        "FAIL: время выполнения не зафиксировано корректно"
+    )
     checks_passed += 1
 
     print(f"\n{checks_passed}/{total_checks} проверок пройдено")

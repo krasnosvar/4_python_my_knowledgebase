@@ -7,7 +7,9 @@ TODO: реализуйте format_report так, чтобы она возвра�
 
 
 def format_report(name: str, total_tasks: int, done_tasks: int) -> str:
-    raise NotImplementedError("Соберите строку через f-строку с этими тремя значениями")
+    raise NotImplementedError(
+        "Соберите строку через f-строку с этими тремя значениями"
+    )
 
 
 def _self_check() -> None:

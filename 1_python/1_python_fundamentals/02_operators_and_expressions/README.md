@@ -5,7 +5,7 @@
 
 ## Зачем этот раздел
 
-Переменные сами по себе ничего не считают — нужны операторы: сложить
+Переменные сами по себе ничего не считают - нужны операторы: сложить
 цены, проверить «возраст не меньше 18 и есть согласие», собрать строку
 отчёта. Эта тема учит записывать вычисления и условия так, чтобы Python
 понял их так же, как вы (с учётом приоритета операторов). После темы вы
@@ -19,22 +19,25 @@
 
 ## Структура раздела
 
-- **[01_theory/](./01_theory/)** — теория:
-  - [01_operators_and_expressions.md](./01_theory/01_operators_and_expressions.md) —
+- **[01_theory/](./01_theory/)** - теория:
+  - [01_operators_and_expressions.md
+    ](./01_theory/01_operators_and_expressions.md) -
     арифметика, сравнения, логика, приоритет операторов, f-строки,
     составное присваивание.
-- **[02_examples/](./02_examples/)** — практические примеры:
-  - [01_shopping_cart_total.py](./02_examples/01_shopping_cart_total.py) —
+- **[02_examples/](./02_examples/)** - практические примеры:
+  - [01_shopping_cart_total.py](./02_examples/01_shopping_cart_total.py) -
     подсчёт стоимости корзины, разложение секунд на минуты через `//` и `%`.
-- **[03_exercises/](./03_exercises/)** — задачи с самопроверкой (`PASS` по каждой проверке):
-  - `01_is_eligible` — логические операторы и сравнения.
-  - `02_format_report` — сборка строки через f-строку.
-- **[04_exercises_answers/](./04_exercises_answers/)** — эталонные решения.
+- **[03_exercises/](./03_exercises/)** - задачи с самопроверкой
+  (`PASS` по каждой проверке):
+  - `01_is_eligible` - логические операторы и сравнения.
+  - `02_format_report` - сборка строки через f-строку.
+- **[04_exercises_answers/](./04_exercises_answers/)** - эталонные решения.
 
 ## Как проходить
 
 1. Прочитайте теорию:
-   [01_operators_and_expressions.md](./01_theory/01_operators_and_expressions.md).
+   [01_operators_and_expressions.md
+   ](./01_theory/01_operators_and_expressions.md).
 2. Запустите пример:
    ```bash
    python3 02_examples/01_shopping_cart_total.py
@@ -48,5 +51,5 @@
 ## Когда двигаться дальше
 
 Если вы можете предсказать результат `2 + 3 * 4`, `7 // 2`, `7 % 2` и
-`True and not False`, а также собрать строку через f-строку — переходите к
+`True and not False`, а также собрать строку через f-строку - переходите к
 теме [1.3. Ввод и вывод](../03_input_output/).

@@ -7,7 +7,9 @@ import logging
 
 from aiokafka import AIOKafkaProducer
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+)
 logger = logging.getLogger("ex2-producer")
 
 BOOTSTRAP_SERVERS = "localhost:9092"

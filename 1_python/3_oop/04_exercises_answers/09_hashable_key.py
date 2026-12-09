@@ -39,7 +39,10 @@ def main() -> None:
         (p1 != p3, "Point(1, 2) != Point(3, 4)"),
         (hash(p1) == hash(p2), "hash(p1) == hash(p2)"),
         (len(points_set) == 2, "дедупликация Point в множестве"),
-        (lookup[p2] == "первая точка", "поиск значения в словаре по равному Point"),
+        (
+            lookup[p2] == "первая точка",
+            "поиск значения в словаре по равному Point",
+        ),
     ]
 
     checks_passed = 0

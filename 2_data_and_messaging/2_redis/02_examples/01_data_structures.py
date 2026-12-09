@@ -16,7 +16,7 @@ import redis
 
 
 def get_client() -> redis.Redis:
-    """Создаёт клиент redis-py. decode_responses=True — чтобы получать
+    """Создаёт клиент redis-py. decode_responses=True - чтобы получать
     обычные str, а не bytes, что удобнее для учебных примеров."""
     return redis.Redis(host="localhost", port=6379, db=0, decode_responses=True)
 
@@ -33,14 +33,21 @@ def demo_string(r: redis.Redis) -> None:
     print("INCR + INCRBY views:article:42 ->", r.get("views:article:42"))
 
     r.setex("session:abc123", 30, "<session-data>")
-    print("SETEX session:abc123 30 <...> -> TTL:", r.ttl("session:abc123"), "сек")
+    print(
+        "SETEX session:abc123 30 <...> -> TTL:",
+        r.ttl("session:abc123"),
+        "сек",
+    )
 
 
 def demo_hash(r: redis.Redis) -> None:
     print("\n=== Hash ===")
     key = "user:100"
     r.delete(key)
-    r.hset(key, mapping={"name": "Alice", "email": "alice@example.com", "age": "25"})
+    r.hset(
+        key,
+        mapping={"name": "Alice", "email": "alice@example.com", "age": "25"},
+    )
     print("HSET user:100 name/email/age")
     print("HGET user:100 name ->", r.hget(key, "name"))
     print("HGETALL user:100 ->", r.hgetall(key))
@@ -69,7 +76,7 @@ def demo_list(r: redis.Redis) -> None:
     r.delete(queue_key)
     r.rpush(queue_key, "task-1", "task-2", "task-3")
     print("RPUSH task-1 task-2 task-3")
-    print("LPOP ->", r.lpop(queue_key), "(забрали самую старую задачу — FIFO)")
+    print("LPOP ->", r.lpop(queue_key), "(забрали самую старую задачу - FIFO)")
     print("Осталось в очереди ->", r.lrange(queue_key, 0, -1))
 
 

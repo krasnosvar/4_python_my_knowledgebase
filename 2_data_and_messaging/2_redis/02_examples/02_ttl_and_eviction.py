@@ -10,7 +10,7 @@
 чтобы увидеть в INFO разницу между "сколько ключей записали" и "сколько
 реально осталось" при allkeys-lru. Это меняет конфигурацию Redis
 временно и в конце скрипта возвращает её к безопасному состоянию
-(maxmemory 0 = без лимита, noeviction) — если параллельно с этим скриптом
+(maxmemory 0 = без лимита, noeviction) - если параллельно с этим скриптом
 кто-то запускает другие примеры на том же инстансе, они на короткое время
 тоже попадут под ограничение памяти. Для учебного docker-compose из этого
 раздела это не проблема.
@@ -51,7 +51,11 @@ def demo_ttl_basics(r: redis.Redis) -> None:
     print("TTL сейчас ->", r.ttl("session:demo"))
 
     r.delete("session:no-such-key")
-    print("TTL несуществующего ключа ->", r.ttl("session:no-such-key"), "(-2 = ключа нет)")
+    print(
+        "TTL несуществующего ключа ->",
+        r.ttl("session:no-such-key"),
+        "(-2 = ключа нет)",
+    )
 
     print("\nИтог: -1 значит 'ключ есть, TTL не установлен', "
           "-2 значит 'ключа нет вообще' (истёк или никогда не создавался).")
@@ -72,18 +76,19 @@ def demo_eviction(r: redis.Redis) -> None:
 
     try:
         # Ограничиваем память небольшим значением и включаем LRU-вытеснение
-        # среди всех ключей — типичная конфигурация "чистого кеша". Лимит
+        # среди всех ключей - типичная конфигурация "чистого кеша". Лимит
         # не может быть слишком маленьким: сам Redis (пустая база, буферы
         # клиентов, служебные структуры) уже занимает 1-2 МБ памяти даже
         # без единого нашего ключа, и если maxmemory меньше этого базового
-        # расхода — сервер начнёт отказывать в записи ещё ДО того, как
+        # расхода - сервер начнёт отказывать в записи ещё ДО того, как
         # дойдёт до вытеснения наших ключей, что смажет всю демонстрацию.
         r.config_set("maxmemory", "20mb")
         r.config_set("maxmemory-policy", "allkeys-lru")
         print("CONFIG SET maxmemory 20mb / maxmemory-policy allkeys-lru")
 
         payload = "x" * 2000  # ~2 КБ на значение
-        total_to_write = 15000  # суммарно ~30 МБ — заведомо больше лимита в 20 МБ
+        # суммарно ~30 МБ - заведомо больше лимита в 20 МБ:
+        total_to_write = 15000
 
         for i in range(total_to_write):
             r.set(f"{prefix}{i}", payload)
@@ -94,9 +99,12 @@ def demo_eviction(r: redis.Redis) -> None:
 
         print(f"Записали ключей: {total_to_write}")
         print(f"Реально осталось в базе (SCAN по префиксу): {survived}")
-        print(f"evicted_keys по данным INFO stats (с последнего рестарта сервера): {evicted}")
         print(
-            "\nВывод: с allkeys-lru Redis не отклонил запись и не упал — он "
+            "evicted_keys по данным INFO stats "
+            f"(с последнего рестарта сервера): {evicted}"
+        )
+        print(
+            "\nВывод: с allkeys-lru Redis не отклонил запись и не упал - он "
             "молча вытеснил наименее недавно использованные ключи, чтобы "
             "освободить место под новые. Для сравнения: с maxmemory-policy "
             "noeviction эти же SET начали бы падать с ошибкой "
@@ -108,8 +116,10 @@ def demo_eviction(r: redis.Redis) -> None:
         r.config_set("maxmemory-policy", original_policy or "noeviction")
         for key in r.scan_iter(match=f"{prefix}*"):
             r.delete(key)
-        print(f"\nКонфигурация восстановлена: maxmemory={original_maxmemory or '0'}, "
-              f"maxmemory-policy={original_policy or 'noeviction'}")
+        print(
+            f"\nКонфигурация: maxmemory={original_maxmemory or '0'}, "
+            f"maxmemory-policy={original_policy or 'noeviction'}"
+        )
 
 
 def main() -> None:

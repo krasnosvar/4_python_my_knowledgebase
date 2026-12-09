@@ -20,7 +20,9 @@ from aiokafka import AIOKafkaProducer
 from aiokafka.admin import AIOKafkaAdminClient, NewTopic
 from aiokafka.errors import TopicAlreadyExistsError
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+)
 logger = logging.getLogger("kafka-producer")
 
 BOOTSTRAP_SERVERS = "localhost:9092"
@@ -36,10 +38,14 @@ async def ensure_topic_exists() -> None:
     admin = AIOKafkaAdminClient(bootstrap_servers=BOOTSTRAP_SERVERS)
     await admin.start()
     try:
-        topic = NewTopic(name=TOPIC, num_partitions=NUM_PARTITIONS, replication_factor=1)
+        topic = NewTopic(
+            name=TOPIC, num_partitions=NUM_PARTITIONS, replication_factor=1
+        )
         try:
             await admin.create_topics([topic])
-            logger.info("topic '%s' создан с %d партициями", TOPIC, NUM_PARTITIONS)
+            logger.info(
+                "topic '%s' создан с %d партициями", TOPIC, NUM_PARTITIONS
+            )
         except TopicAlreadyExistsError:
             pass
     finally:
@@ -55,9 +61,10 @@ async def send_orders() -> None:
         # от лидера партиции. Дороже по латентности, но сообщение не потеряется
         # при падении лидера сразу после записи (см. теорию, at-least-once).
         # Для учебного одноброкерного стенда разница с acks=1 не видна на глаз,
-        # но именно так выставляют acks в проде для событий, которые нельзя терять.
+        # так выставляют acks в проде для событий, которые нельзя терять.
         acks="all",
-        enable_idempotence=True,  # защита от дублей при retry на стороне producer'а
+        # защита от дублей при retry:
+        enable_idempotence=True,
         value_serializer=lambda v: json.dumps(v).encode("utf-8"),
         # Ключ сериализуем отдельно - именно по нему выбирается партиция.
         key_serializer=lambda k: k.encode("utf-8") if k is not None else None,
@@ -78,7 +85,7 @@ async def send_orders() -> None:
             # key = order_id: все события ОДНОГО заказа (created/paid/shipped)
             # попадут в одну партицию и будут читаться в порядке отправки.
             # События РАЗНЫХ заказов могут попасть в разные партиции и не имеют
-            # гарантии взаимного порядка друг относительно друга - это осознанный
+            # гарантии взаимного порядка друг относительно друга - осознанный
             # компромисс ради параллелизма
             # (см. 01_theory/02_kafka_partitions.md).
             metadata = await producer.send_and_wait(

@@ -12,7 +12,8 @@ from typing import Any
 def flatten(nested: list[Any]) -> Iterator[Any]:
     """Разворачивает произвольно вложенный список в плоскую последовательность.
 
-    Элементы, не являющиеся списками, отдаются как есть, списки - разворачиваются
+    Элементы, не являющиеся списками, отдаются как есть,
+    списки - разворачиваются рекурсивно.
     рекурсивно на любую глубину.
     """
     # TODO: реализуйте с помощью yield from (рекурсивный вызов flatten
@@ -38,7 +39,8 @@ def main() -> None:
     checks_passed += 1
 
     mixed_types = list(flatten(["a", [1, "b"], [True, [None]]]))
-    assert mixed_types == ["a", 1, "b", True, None], f"mixed_types: {mixed_types}"
+    expected = ["a", 1, "b", True, None]
+    assert mixed_types == expected, f"mixed_types: {mixed_types}"
     checks_passed += 1
 
     print(f"\n{checks_passed}/{total_checks} проверок пройдено")

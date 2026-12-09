@@ -18,7 +18,7 @@ def storage(tmp_path):
     """
     TODO: создать и вернуть FileStorage(tmp_path / "storage").
     Встроенная fixture pytest `tmp_path` (Path) уже создаёт уникальную
-    временную директорию на каждый тест и удаляет её автоматически —
+    временную директорию на каждый тест и удаляет её автоматически:
     отдельный teardown не нужен.
     """
     raise NotImplementedError

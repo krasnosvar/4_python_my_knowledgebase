@@ -15,7 +15,8 @@ class BankAccount:
 
     @balance.setter
     def balance(self, value: float) -> None:
-        # TODO: если value < 0 — поднимите ValueError("баланс не может быть отрицательным"),
+        # TODO: если value < 0 - поднимите
+        # ValueError("баланс не может быть отрицательным"),
         # иначе присвойте self._balance = value.
         raise NotImplementedError
 
@@ -49,9 +50,15 @@ def main() -> None:
 
     checks = [
         (account.balance == 150, "deposit увеличивает баланс через property"),
-        (setter_rejected_negative, "прямое присвоение отрицательного баланса запрещено"),
+        (
+            setter_rejected_negative,
+            "прямое присвоение отрицательного баланса запрещено",
+        ),
         (withdraw_rejected_overdraft, "withdraw не допускает уход в минус"),
-        (account.balance == 150, "баланс не изменился после отклонённых операций"),
+        (
+            account.balance == 150,
+            "баланс не изменился после отклонённых операций",
+        ),
     ]
 
     checks_passed = 0
